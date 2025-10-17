@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecosystems Quiz</title>
+<style>
+body { margin:0; padding:0; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color:#d0f0c0; }
+#main-container { display:flex; margin-top:20px; padding:0 20px; }
+/* Sidebar */
+#sidebar { width:250px; padding:20px; background-color:#e6f2d9; border-radius:15px; margin-right:20px; flex-shrink:0; position:sticky; top:20px; height:fit-content; display:flex; flex-direction:column; align-items:center; }
+#sidebar-logo { width:100px; height:auto; margin-bottom:20px; }
+/* Quiz area */
+#quiz-container { flex-grow:1; background-color:#ffffff; padding:40px 30px; border-radius:20px; box-shadow:0 8px 20px rgba(0,0,0,0.15); }
+.slide { display:none; }
+.active { display:block; }
+.title { font-size:2em; text-align:center; margin-bottom:15px;}
+.instructions { font-size:1.2em; margin-bottom:25px; line-height:1.5;}
+.question { font-size:1.4em; margin-bottom:20px; line-height:1.5; }
+.options button { display:block; width:100%; margin:10px 0; padding:15px; border-radius:15px; border:none; font-size:1.1em; cursor:pointer; background-color:#f0f0f0; color:#1a1a1a; transition:all 0.3s ease; }
+.options button.correct { background-color:#28a745; color:#fff; }
+.options button.wrong { background-color:#dc3545; color:#fff; }
+.options button.blur { filter: blur(1px); opacity:0.6; }
+#button-container { display:flex; justify-content:center; gap:15px; margin-top:15px; }
+#next-btn { padding:12px 25px; font-size:1.1em; border-radius:15px; border:none; background-color:#4caf50; color:#fff; cursor:pointer; display:none; }
+#skip-btn { padding:12px 25px; font-size:1.1em; border-radius:15px; border:none; background-color:#f0ad4e; color:#fff; cursor:pointer; }
+#next-btn:hover { background-color:#388e3c; }
+#skip-btn:hover { background-color:#ec971f; }
+#progress-bar { width:100%; background:#c8e6c9; border-radius:15px; margin-bottom:20px; height:25px; overflow:hidden; position:relative;}
+#progress { height:100%; width:0%; background:#4caf50; border-radius:15px 0 0 15px; transition:width 0.3s ease;}
+#progress span { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-weight:bold; color:#fff;}
+#timer { text-align:center; font-weight:bold; margin-bottom:10px;}
+#explanation { margin-top:20px; font-style:italic; color:#333; background:#e8f5e9; padding:15px; border-radius:15px; line-height:1.5; max-height:200px; overflow:auto; }
+#review-container { display:none; margin-top:25px; }
+.review-item { margin-bottom:20px; padding:15px; background-color:#e8f5e9; border-radius:15px; line-height:1.5; }
+.review-item.correct { border-left:6px solid #28a745; }
+.review-item.wrong { border-left:6px solid #dc3545; }
+#download-tsv { padding:10px 20px; background:#2196f3; color:#fff; border:none; border-radius:10px; cursor:pointer; margin-top:15px; }
+#download-tsv:hover { background:#1976d2; }
+@keyframes flashCorrect { 0%{transform:scale(1);background-color:#28a745;}50%{transform:scale(1.3);background-color:#81c784;}100%{transform:scale(1);background-color:#28a745;} }
+@keyframes flashWrong { 0%{transform:scale(1);background-color:#dc3545;}50%{transform:scale(1.3);background-color:#e57373;}100%{transform:scale(1);background-color:#dc3545;} }
+.flash-correct { animation: flashCorrect 0.5s ease; }
+.flash-wrong { animation: flashWrong 0.5s ease; }
+</style>
+</head>
+<body>
+<div id="main-container">
+  <div id="sidebar">
+    <img src="logo.png" alt="Logo" id="sidebar-logo">
+    <div id="unit-name"><strong>Unit:</strong></div>
+    <div id="progress-bar"><div id="progress"><span id="progress-text">0/0</span></div></div>
+    <div id="timer">Time: <span id="time">0</span> s</div>
+    <div id="question-nav" style="margin-top:20px; width:100%;"><strong>Questions:</strong>
+      <div id="question-buttons" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:5px;"></div>
+    </div>
+  </div>
+
+  <div id="quiz-container">
+    <div id="begin-slide" class="slide active">
+      <div class="title" id="start-title"></div>
+      <div class="instructions" id="start-instructions"></div>
+      <div id="button-container"><button id="start-btn">Start Quiz</button></div>
+    </div>
+
+    <div id="quiz-slide" class="slide">
+      <div class="question" id="question"></div>
+      <div class="options" id="options"></div>
+      <div id="explanation"></div>
+      <div id="button-container">
+        <button id="next-btn">Next</button>
+        <button id="skip-btn">Skip to End</button>
+      </div>
+      <div id="score-container"></div>
+      <div id="review-container">
+        <button id="download-tsv">Download TSV Report</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// === Quiz JSON ===
+const quizJSON = {
+  "unit": "Ecosystems",
+    "questions": [
+      {
+        "id": 1,
+        "question": "A temperate forest experiences a surge in herbivore populations after predator decline. Which cascading effects are most likely?",
+        "options": [
+          "Primary productivity increases",
+          "Defoliation reduces plant diversity and alters nutrient cycling",
+          "Decomposers decline drastically",
+          "Energy flow efficiency improves"
+        ],
+        "answer": 1,
+        "explanation": "Predator loss leads to herbivore overpopulation, causing defoliation and disruption of nutrient cycling.",
+        "subunit": "Trophic Dynamics",
+        "topic": "Predator-Prey Interactions",
+        "difficulty": "Hard"
+      },
+      {
+        "id": 2,
+        "question": "Which factor most directly limits primary productivity in deserts?",
+        "options": [
+          "Sunlight availability",
+          "Temperature stability",
+          "Water availability",
+          "Soil nitrogen content"
+        ],
+        "answer": 2,
+        "explanation": "Water scarcity is the main limiting factor for plant growth in desert ecosystems.",
+        "subunit": "Primary Productivity",
+        "topic": "Limiting Factors",
+        "difficulty": "Medium"
+      },
+      {
+        "id": 3,
+        "question": "How does nutrient limitation affect algal blooms in freshwater lakes?",
+        "options": [
+          "Prevents blooms by limiting growth",
+          "Accelerates blooms by increasing nutrient uptake",
+          "Has no effect due to light limitation",
+          "Reduces herbivore populations directly"
+        ],
+        "answer": 0,
+        "explanation": "Limited nutrients, especially nitrogen and phosphorus, prevent excessive algal growth.",
+        "subunit": "Nutrient Cycles",
+        "topic": "Aquatic Ecosystems",
+        "difficulty": "Hard"
+      },
+      {
+        "id": 4,
+        "question": "In a grassland ecosystem, removing top predators can lead to which ecological outcome?",
+        "options": [
+          "Increased plant diversity due to lower herbivory",
+          "Herbivore overpopulation and plant community shifts",
+          "Soil fertility increases due to less disturbance",
+          "Energy transfer efficiency improves across trophic levels"
+        ],
+        "answer": 1,
+        "explanation": "Predator removal causes herbivore populations to surge, leading to overgrazing and shifts in plant community structure.",
+        "subunit": "Trophic Dynamics",
+        "topic": "Predator-Prey Interactions",
+        "difficulty": "Hard"
+      },
+      {
+        "id": 5,
+        "question": "Which biome has the highest net primary productivity (NPP) per unit area?",
+        "options": [
+          "Desert",
+          "Tropical rainforest",
+          "Tundra",
+          "Temperate grassland"
+        ],
+        "answer": 1,
+        "explanation": "Tropical rainforests have dense vegetation and high rates of photosynthesis.",
+        "subunit": "Primary Productivity",
+        "topic": "Biomes",
+        "difficulty": "Medium"
+      },
+      {
+        "id": 6,
+        "question": "Eutrophication in lakes primarily results from:",
+        "options": [
+          "Excessive nutrient input",
+          "Decline in predator species",
+          "Increase in dissolved oxygen",
+          "High rates of photosynthesis by macrophytes"
+        ],
+        "answer": 0,
+        "explanation": "Excess nutrients, particularly nitrogen and phosphorus, lead to algal blooms and oxygen depletion.",
+        "subunit": "Nutrient Cycles",
+        "topic": "Aquatic Ecosystems",
+        "difficulty": "Hard"
+      },
+      {
+        "id": 7,
+        "question": "Which of the following illustrates the 10% rule in energy transfer?",
+        "options": [
+          "Only 10% of energy is transferred from one trophic level to the next",
+          "10% of producers die annually",
+          "Predators consume 10% of herbivores",
+          "Decomposers recycle 10% of nutrients"
+        ],
+        "answer": 0,
+        "explanation": "Energy transfer between trophic levels is inefficient; typically only about 10% passes to the next level.",
+        "subunit": "Energy Flow",
+        "topic": "Trophic Levels",
+        "difficulty": "Medium"
+      },
+      {
+        "id": 8,
+        "question": "Which process moves carbon from the atmosphere into living organisms?",
+        "options": [
+          "Respiration",
+          "Photosynthesis",
+          "Combustion",
+          "Erosion"
+        ],
+        "answer": 1,
+        "explanation": "Photosynthesis converts atmospheric CO2 into organic carbon in plant biomass.",
+        "subunit": "Carbon Cycle",
+        "topic": "Biogeochemical Cycles",
+        "difficulty": "Easy"
+      },
+      {
+        "id": 9,
+        "question": "Which aquatic biome is characterized by low nutrient availability and high oxygen content?",
+        "options": [
+          "Oligotrophic lake",
+          "Eutrophic lake",
+          "Estuary",
+          "Mangrove swamp"
+        ],
+        "answer": 0,
+        "explanation": "Oligotrophic lakes are nutrient-poor, resulting in clear water and high oxygen levels.",
+        "subunit": "Aquatic Biomes",
+        "topic": "Freshwater Ecosystems",
+        "difficulty": "Medium"
+      },
+      {
+        "id": 10,
+        "question": "A keystone species in an ecosystem primarily influences:",
+        "options": [
+          "Abiotic factors only",
+          "Population sizes and community structure",
+          "Energy conversion efficiency",
+          "Soil nutrient content exclusively"
+        ],
+        "answer": 1,
+        "explanation": "Keystone species have a disproportionately large effect on community structure and population dynamics.",
+        "subunit": "Trophic Dynamics",
+        "topic": "Species Interactions",
+        "difficulty": "Hard"
+      },
+      {
+        "id": 11,
+        "question": "Which biome experiences permafrost and very low net primary productivity?",
+        "options": [
+          "Tundra",
+          "Boreal forest",
+          "Savanna",
+          "Temperate forest"
+        ],
+        "answer": 0,
+        "explanation": "Tundra soils remain frozen for much of the year, limiting plant growth and productivity.",
+        "subunit": "Biomes",
+        "topic": "Terrestrial Biomes",
+        "difficulty": "Medium"
+      },
+      {
+        "id": 12,
+        "question": "Which process releases nitrogen from organic matter back into the soil?",
+        "options": [
+          "Nitrification",
+          "Ammonification",
+          "Denitrification",
+          "Nitrogen fixation"
+        ],
+        "answer": 1,
+        "explanation": "Ammonification decomposes organic nitrogen into ammonium, returning it to the soil.",
+        "subunit": "Nitrogen Cycle",
+        "topic": "Biogeochemical Cycles",
+        "difficulty": "Medium"
+      },
+      {
+        "id": 13,
+        "question": "Which factor best explains species richness differences among biomes?",
+        "options": [
+          "Primary productivity",
+          "Soil pH",
+          "Latitude and climate",
+          "Predator abundance"
+        ],
+        "answer": 2,
+        "explanation": "Latitude and climate drive global patterns of biodiversity across biomes.",
+        "subunit": "Biodiversity",
+        "topic": "Biomes",
+        "difficulty": "Medium"
+      },
+      {
+        "id": 14,
+        "question": "Which human activity most accelerates nutrient loading in aquatic systems?",
+        "options": [
+          "Industrial fishing",
+          "Fertilizer runoff",
+          "Urban deforestation",
+          "Hydroelectric dam construction"
+        ],
+        "answer": 1,
+        "explanation": "Runoff from agricultural fertilizers increases nitrogen and phosphorus, causing eutrophication.",
+        "subunit": "Nutrient Cycles",
+        "topic": "Anthropogenic Impacts",
+        "difficulty": "Medium"
+      },
+      {
+        "id": 15,
+        "question": "In a food web, the removal of which species would have the largest cascading effect?",
+        "options": [
+          "Primary producers",
+          "Keystone predator",
+          "Herbivore",
+          "Decomposer"
+        ],
+        "answer": 1,
+        "explanation": "A keystone predator regulates multiple populations; its removal disrupts the entire food web.",
+        "subunit": "Trophic Dynamics",
+        "topic": "Species Interactions",
+        "difficulty": "Hard"
+      },
+      {
+        "id": 16,
+        "question": "Which biome has nutrient-poor soils despite high plant productivity?",
+        "options": [
+          "Tropical rainforest",
+          "Temperate forest",
+          "Savanna",
+          "Boreal forest"
+        ],
+        "answer": 0,
+        "explanation": "Tropical rainforest soils are heavily leached, low in nutrients, but biomass and productivity remain high.",
+        "subunit": "Biomes",
+        "topic": "Soil-Plant Interactions",
+        "difficulty": "Medium"
+      },
+      {
+        "id": 17,
+        "question": "Which cycle is directly affected by fossil fuel combustion?",
+        "options": [
+          "Carbon cycle",
+          "Nitrogen cycle",
+          "Phosphorus cycle",
+          "Water cycle"
+        ],
+        "answer": 0,
+        "explanation": "Combustion releases CO2, increasing atmospheric carbon and altering the global carbon cycle.",
+        "subunit": "Carbon Cycle",
+        "topic": "Anthropogenic Impacts",
+        "difficulty": "Medium"
+      },
+      {
+        "id": 18,
+        "question": "Which aquatic biome is highly productive and supports large fisheries?",
+        "options": [
+          "Estuaries",
+          "Oligotrophic lakes",
+          "Open ocean",
+          "Tundra ponds"
+        ],
+        "answer": 0,
+        "explanation": "Estuaries receive nutrient inputs from rivers, supporting high productivity and diverse fisheries.",
+        "subunit": "Aquatic Biomes",
+        "topic": "Coastal Ecosystems",
+        "difficulty": "Medium"
+      },
+      {
+        "id": 19,
+        "question": "What happens to energy as it moves up trophic levels?",
+        "options": [
+          "It increases exponentially",
+          "It remains constant",
+          "It decreases due to heat loss",
+          "It cycles back to producers"
+        ],
+        "answer": 2,
+        "explanation": "Energy is lost as heat at each trophic transfer, following the 10% rule.",
+        "subunit": "Energy Flow",
+        "topic": "Trophic Levels",
+        "difficulty": "Easy"
+      },
+      {
+        "id": 20,
+        "question": "Which factor most strongly affects decomposition rates in terrestrial ecosystems?",
+        "options": [
+          "Soil texture",
+          "Temperature and moisture",
+          "Predator abundance",
+          "Primary productivity"
+        ],
+        "answer": 1,
+        "explanation": "Decomposition rates increase with warmth and moisture, facilitating microbial activity.",
+        "subunit": "Energy Flow",
+        "topic": "Decomposition",
+        "difficulty": "Medium"
+      },  {
+    "id": 21,
+    "question": "Which factor primarily limits net primary productivity in the open ocean?",
+    "options": [
+      "Light availability",
+      "Temperature",
+      "Nutrient availability",
+      "Salinity"
+    ],
+    "answer": 2,
+    "explanation": "Nutrient scarcity, especially nitrogen and phosphorus, limits phytoplankton growth in open oceans.",
+    "subunit": "Primary Productivity",
+    "topic": "Aquatic Ecosystems",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 22,
+    "question": "Which trophic level contains the highest concentration of toxins in a biomagnification scenario?",
+    "options": [
+      "Primary producers",
+      "Primary consumers",
+      "Secondary consumers",
+      "Tertiary consumers"
+    ],
+    "answer": 3,
+    "explanation": "Tertiary consumers accumulate toxins from all lower trophic levels, leading to high concentrations.",
+    "subunit": "Energy Flow",
+    "topic": "Biomagnification",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 23,
+    "question": "Which biome experiences fire as an important ecological factor shaping vegetation?",
+    "options": [
+      "Tropical rainforest",
+      "Savanna",
+      "Tundra",
+      "Boreal forest"
+    ],
+    "answer": 1,
+    "explanation": "Savannas rely on periodic fires to maintain grass dominance and prevent tree overgrowth.",
+    "subunit": "Biomes",
+    "topic": "Disturbance Ecology",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 24,
+    "question": "Denitrification converts:",
+    "options": [
+      "Ammonium to nitrate",
+      "Nitrate to nitrogen gas",
+      "Nitrogen gas to ammonium",
+      "Organic nitrogen to nitrate"
+    ],
+    "answer": 1,
+    "explanation": "Denitrifying bacteria convert nitrate into nitrogen gas, returning it to the atmosphere.",
+    "subunit": "Nitrogen Cycle",
+    "topic": "Biogeochemical Cycles",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 25,
+    "question": "Which biome has seasonal waterlogging, nutrient-poor soils, and high biodiversity?",
+    "options": [
+      "Mangrove swamp",
+      "Tropical rainforest",
+      "Savanna",
+      "Boreal forest"
+    ],
+    "answer": 0,
+    "explanation": "Mangroves thrive in nutrient-poor, waterlogged soils and support high biodiversity due to unique adaptations.",
+    "subunit": "Biomes",
+    "topic": "Coastal Ecosystems",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 26,
+    "question": "Which factor most affects primary productivity in a temperate forest?",
+    "options": [
+      "Water availability",
+      "Soil nutrient content",
+      "Temperature and seasonality",
+      "Predator presence"
+    ],
+    "answer": 2,
+    "explanation": "Seasonal temperature variation influences photosynthetic activity and overall productivity.",
+    "subunit": "Primary Productivity",
+    "topic": "Terrestrial Ecosystems",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 27,
+    "question": "Which component of the water cycle returns water to the atmosphere from vegetation?",
+    "options": [
+      "Evaporation",
+      "Transpiration",
+      "Precipitation",
+      "Runoff"
+    ],
+    "answer": 1,
+    "explanation": "Transpiration is the process of water loss from plant leaves to the atmosphere.",
+    "subunit": "Water Cycle",
+    "topic": "Biogeochemical Cycles",
+    "difficulty": "Easy"
+  },
+  {
+    "id": 28,
+    "question": "Which factor is most responsible for defining the boundaries of terrestrial biomes?",
+    "options": [
+      "Soil type",
+      "Latitude and climate",
+      "Altitude only",
+      "Species richness"
+    ],
+    "answer": 1,
+    "explanation": "Temperature and precipitation patterns, which vary with latitude, largely determine biome distribution.",
+    "subunit": "Biomes",
+    "topic": "Terrestrial Biomes",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 29,
+    "question": "Which of the following best demonstrates energy efficiency in an ecosystem?",
+    "options": [
+      "High rate of photosynthesis per unit area",
+      "Slow nutrient cycling",
+      "High percentage of energy transferred to next trophic level",
+      "Decomposer activity"
+    ],
+    "answer": 0,
+    "explanation": "Energy efficiency refers to how effectively primary producers convert sunlight into biomass.",
+    "subunit": "Energy Flow",
+    "topic": "Primary Productivity",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 30,
+    "question": "Which biome is most affected by permafrost thaw due to climate change?",
+    "options": [
+      "Tundra",
+      "Boreal forest",
+      "Temperate grassland",
+      "Savanna"
+    ],
+    "answer": 0,
+    "explanation": "Tundra ecosystems rely on permafrost, and thawing disrupts soil structure, hydrology, and carbon storage.",
+    "subunit": "Biomes",
+    "topic": "Climate Change Impacts",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 31,
+    "question": "Which of the following best explains why wetlands are nutrient-rich ecosystems?",
+    "options": [
+      "High sunlight availability",
+      "Slow water flow and organic matter accumulation",
+      "Frequent fires",
+      "Low biodiversity"
+    ],
+    "answer": 1,
+    "explanation": "Wetlands retain water and sediment, promoting decomposition and nutrient accumulation, making them highly productive.",
+    "subunit": "Biomes",
+    "topic": "Wetlands",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 32,
+    "question": "In an ecosystem, removal of a keystone species typically results in:",
+    "options": [
+      "Increased primary productivity",
+      "Dramatic changes in species composition",
+      "No noticeable effect",
+      "Reduction in sunlight penetration"
+    ],
+    "answer": 1,
+    "explanation": "Keystone species have disproportionate effects on community structure; their removal causes cascading changes across trophic levels.",
+    "subunit": "Trophic Levels",
+    "topic": "Community Ecology",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 33,
+    "question": "Which process converts atmospheric nitrogen into biologically usable forms?",
+    "options": [
+      "Denitrification",
+      "Nitrogen fixation",
+      "Ammonification",
+      "Nitrification"
+    ],
+    "answer": 1,
+    "explanation": "Nitrogen-fixing bacteria convert N₂ gas into ammonium (NH₄⁺), which plants can assimilate.",
+    "subunit": "Nitrogen Cycle",
+    "topic": "Biogeochemical Cycles",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 34,
+    "question": "Which aquatic biome has the highest species diversity?",
+    "options": [
+      "Coral reefs",
+      "Open ocean",
+      "Estuaries",
+      "Deep-sea vents"
+    ],
+    "answer": 0,
+    "explanation": "Coral reefs provide complex habitats, stable conditions, and abundant resources, supporting high biodiversity.",
+    "subunit": "Biomes",
+    "topic": "Aquatic Ecosystems",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 35,
+    "question": "Which of the following illustrates a top-down control in an ecosystem?",
+    "options": [
+      "Predators limiting herbivore populations",
+      "Nutrient availability controlling plant growth",
+      "Sunlight influencing primary productivity",
+      "Water temperature affecting phytoplankton"
+    ],
+    "answer": 0,
+    "explanation": "Top-down control occurs when higher trophic levels (predators) regulate populations of lower levels, influencing community structure.",
+    "subunit": "Trophic Levels",
+    "topic": "Energy Flow",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 36,
+    "question": "Which factor most contributes to the high productivity of tropical rainforests?",
+    "options": [
+      "High nutrient availability in soil",
+      "Constant temperature and rainfall",
+      "Frequent fires",
+      "Seasonal droughts"
+    ],
+    "answer": 1,
+    "explanation": "Tropical rainforests have warm, wet conditions year-round, allowing continuous photosynthesis and high biomass production.",
+    "subunit": "Primary Productivity",
+    "topic": "Terrestrial Ecosystems",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 37,
+    "question": "Which process in the phosphorus cycle does not involve the atmosphere?",
+    "options": [
+      "Weathering of rocks",
+      "Absorption by plants",
+      "Sedimentation",
+      "Leaching into water bodies"
+    ],
+    "answer": 0,
+    "explanation": "Phosphorus cycles through rocks, soils, water, and organisms but does not have a significant gaseous phase.",
+    "subunit": "Phosphorus Cycle",
+    "topic": "Biogeochemical Cycles",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 38,
+    "question": "Which scenario exemplifies a trophic cascade in a marine ecosystem?",
+    "options": [
+      "Overfishing sharks leads to increased sea urchin populations and kelp decline",
+      "Nutrient runoff increases algal growth",
+      "Sunlight penetration affects photosynthesis",
+      "High salinity reduces fish diversity"
+    ],
+    "answer": 0,
+    "explanation": "Removal of apex predators triggers changes in intermediate and primary consumers, impacting primary producers like kelp.",
+    "subunit": "Energy Flow",
+    "topic": "Marine Ecosystems",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 39,
+    "question": "Which biome is characterized by permafrost and low-growing vegetation?",
+    "options": [
+      "Tundra",
+      "Boreal forest",
+      "Temperate grassland",
+      "Chaparral"
+    ],
+    "answer": 0,
+    "explanation": "Tundra has permanently frozen subsoil (permafrost), limiting plant growth to mosses, lichens, and low shrubs.",
+    "subunit": "Biomes",
+    "topic": "Terrestrial Ecosystems",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 40,
+    "question": "Which human activity most directly increases nutrient loading in aquatic ecosystems?",
+    "options": [
+      "Deforestation",
+      "Fertilizer runoff from agriculture",
+      "Fishing",
+      "Urbanization reducing habitat"
+    ],
+    "answer": 1,
+    "explanation": "Fertilizer runoff introduces excess nitrogen and phosphorus, causing eutrophication in lakes, rivers, and coastal waters.",
+    "subunit": "Human Impacts",
+    "topic": "Eutrophication",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 41,
+    "question": "Which of the following best illustrates the 10% rule in energy transfer?",
+    "options": [
+      "1000 kcal of plant energy supports 100 kcal of herbivore biomass",
+      "All energy from plants is transferred to herbivores",
+      "Carnivores receive 50% of plant energy indirectly",
+      "Decomposers store all unused energy"
+    ],
+    "answer": 0,
+    "explanation": "Approximately 10% of energy is transferred from one trophic level to the next, while most energy is lost as heat or used for metabolism.",
+    "subunit": "Energy Flow",
+    "topic": "Trophic Levels",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 42,
+    "question": "Which of the following is a key factor controlling primary productivity in aquatic ecosystems?",
+    "options": [
+      "Soil composition",
+      "Nutrient availability (N and P)",
+      "Predator abundance",
+      "Wind speed"
+    ],
+    "answer": 1,
+    "explanation": "Nitrogen and phosphorus often limit phytoplankton growth, thus controlling primary productivity in lakes and oceans.",
+    "subunit": "Primary Productivity",
+    "topic": "Aquatic Ecosystems",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 43,
+    "question": "Which biome exhibits the greatest seasonal temperature variation and moderate precipitation?",
+    "options": [
+      "Temperate deciduous forest",
+      "Tropical rainforest",
+      "Tundra",
+      "Desert"
+    ],
+    "answer": 0,
+    "explanation": "Temperate deciduous forests experience warm summers, cold winters, and moderate precipitation, influencing plant adaptations like leaf shedding.",
+    "subunit": "Biomes",
+    "topic": "Terrestrial Ecosystems",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 44,
+    "question": "Which scenario demonstrates nutrient cycling disruption due to human activity?",
+    "options": [
+      "Excess fertilizer runoff causing algal blooms",
+      "Herbivore grazing maintaining plant diversity",
+      "Seasonal leaf litter decomposition",
+      "Predator-prey interactions in forests"
+    ],
+    "answer": 0,
+    "explanation": "Excess nutrients from agriculture disrupt the nitrogen and phosphorus cycles, causing eutrophication and oxygen depletion in aquatic systems.",
+    "subunit": "Human Impacts",
+    "topic": "Biogeochemical Cycles",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 45,
+    "question": "Which of the following best describes a climax community?",
+    "options": [
+      "A transient assemblage of species",
+      "A stable, self-perpetuating ecosystem",
+      "An area after primary succession",
+      "A community with low biodiversity"
+    ],
+    "answer": 1,
+    "explanation": "A climax community is the final, stable stage of succession where species composition remains relatively constant unless disturbed.",
+    "subunit": "Ecosystem Dynamics",
+    "topic": "Succession",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 46,
+    "question": "Which process in the carbon cycle directly links atmospheric CO2 to plant biomass?",
+    "options": [
+      "Respiration",
+      "Photosynthesis",
+      "Combustion",
+      "Decomposition"
+    ],
+    "answer": 1,
+    "explanation": "Photosynthesis converts CO2 into organic compounds, forming the base of the food web.",
+    "subunit": "Carbon Cycle",
+    "topic": "Biogeochemical Cycles",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 47,
+    "question": "Which biome is adapted to low precipitation and nutrient-poor soils, with fire-adapted species?",
+    "options": [
+      "Savanna",
+      "Temperate rainforest",
+      "Tundra",
+      "Boreal forest"
+    ],
+    "answer": 0,
+    "explanation": "Savannas have seasonal rainfall, nutrient-poor soils, and fire-adapted vegetation like grasses and scattered trees.",
+    "subunit": "Biomes",
+    "topic": "Terrestrial Ecosystems",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 48,
+    "question": "Which of the following represents bottom-up control in an ecosystem?",
+    "options": [
+      "Plant nutrient availability regulating herbivore populations",
+      "Predators limiting prey populations",
+      "Competition among carnivores",
+      "Parasites controlling host populations"
+    ],
+    "answer": 0,
+    "explanation": "Bottom-up control occurs when resource availability (plants, nutrients) dictates the abundance of higher trophic levels.",
+    "subunit": "Trophic Levels",
+    "topic": "Energy Flow",
+    "difficulty": "Hard"
+  },
+  {
+    "id": 49,
+    "question": "Which human action directly contributes to habitat fragmentation?",
+    "options": [
+      "Constructing highways through forests",
+      "Implementing sustainable agriculture",
+      "Reforesting degraded lands",
+      "Protecting wetlands"
+    ],
+    "answer": 0,
+    "explanation": "Building infrastructure divides continuous habitats into smaller patches, reducing connectivity and affecting species survival.",
+    "subunit": "Human Impacts",
+    "topic": "Habitat Loss",
+    "difficulty": "Medium"
+  },
+  {
+    "id": 50,
+    "question": "Which process explains the transfer of energy from phytoplankton to fish to humans?",
+    "options": [
+      "Food chain",
+      "Nutrient cycling",
+      "Succession",
+      "Decomposition"
+    ],
+    "answer": 0,
+    "explanation": "A food chain illustrates sequential energy transfer through trophic levels from producers to consumers.",
+    "subunit": "Energy Flow",
+    "topic": "Trophic Levels",
+    "difficulty": "Medium"
+  }
+]
+
+}
+
+
+;
+
+// === Variables ===
+let quizData=[], userAnswers=[], currentQuestion=0, score=0, timer=0, timeSpent=0;
+const beginSlide=document.getElementById('begin-slide');
+const quizSlide=document.getElementById('quiz-slide');
+const startBtn=document.getElementById('start-btn');
+const questionEl=document.getElementById('question');
+const optionsEl=document.getElementById('options');
+const nextBtn=document.getElementById('next-btn');
+const skipBtn=document.getElementById('skip-btn');
+const scoreContainer=document.getElementById('score-container');
+const explanationEl=document.getElementById('explanation');
+const progressEl=document.getElementById('progress');
+const progressText=document.getElementById('progress-text');
+const timeEl=document.getElementById('time');
+const reviewContainer=document.getElementById('review-container');
+const questionButtonsContainer = document.getElementById('question-buttons');
+const startTitle=document.getElementById('start-title');
+const startInstructions=document.getElementById('start-instructions');
+const unitName=document.getElementById('unit-name');
+const downloadBtn=document.getElementById('download-tsv');
+
+// === Initialize start page ===
+unitName.innerHTML=`<strong>Unit:</strong> ${quizJSON.unit}`;
+startTitle.textContent=`Welcome to the ${quizJSON.unit} Quiz!`;
+startInstructions.innerHTML=`Total Questions: ${quizJSON.questions.length}<br>Answer all questions carefully.<br>Explanations will be shown after submission.`;
+
+// === Shuffle helper ===
+function shuffleArray(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}}
+
+// === Start quiz ===
+startBtn.addEventListener('click',()=>{
+  beginSlide.classList.remove('active');
+  quizSlide.classList.add('active');
+  loadQuiz(quizJSON);
+});
+
+// Load quiz
+function loadQuiz(json){
+  quizData=json.questions.slice();
+  quizData.forEach(q=>shuffleArray(q.options));
+  currentQuestion=0; score=0; userAnswers=Array(quizData.length).fill(null);
+  generateQuestionNav();
+  loadQuestion();
+  // Start timer
+  clearInterval(timer);
+  timeSpent=0;
+  timer=setInterval(()=>{timeSpent++; timeEl.textContent=timeSpent;},1000);
+}
+
+// Generate question navigator
+function generateQuestionNav(){
+  questionButtonsContainer.innerHTML='';
+  quizData.forEach((q,i)=>{
+    const btn=document.createElement('button');
+    btn.textContent=i+1;
+    btn.style.width='30px'; btn.style.height='30px';
+    btn.style.borderRadius='50%'; btn.style.border='none';
+    btn.style.cursor='pointer'; btn.style.backgroundColor='#c8e6c9';
+    btn.addEventListener('click',()=>jumpToQuestion(i));
+    questionButtonsContainer.appendChild(btn);
+  });
+  updateQuestionNav();
+}
+
+// Update mini navigator
+function updateQuestionNav(){
+  Array.from(questionButtonsContainer.children).forEach((btn,i)=>{
+    if(i===currentQuestion) btn.style.backgroundColor='#ffeb3b'; // pastel yellow
+    else if(userAnswers[i]===quizData[i].answer) btn.style.backgroundColor='#28a745';
+    else if(userAnswers[i]!==null) btn.style.backgroundColor='#dc3545';
+    else btn.style.backgroundColor='#c8e6c9';
+  });
+}
+
+// Jump to question
+function jumpToQuestion(index){
+  currentQuestion=index;
+  loadQuestion();
+}
+
+// Load question
+function loadQuestion(){
+  nextBtn.style.display='none';
+  skipBtn.style.display='inline-block';
+  explanationEl.textContent=''; optionsEl.innerHTML='';
+  const q=quizData[currentQuestion];
+  questionEl.textContent=q.question;
+  q.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.textContent=opt;
+    // Persist previous answer
+    if(userAnswers[currentQuestion]!==null){
+      if(i===q.answer) btn.classList.add('correct');
+      else if(i===userAnswers[currentQuestion]) btn.classList.add('wrong');
+      else btn.classList.add('blur');
+      btn.disabled=true;
+    }
+    btn.addEventListener('click',()=>selectOption(i,btn));
+    optionsEl.appendChild(btn);
+  });
+  progressEl.style.width=`${((currentQuestion+1)/quizData.length)*100}%`;
+  progressText.textContent=`${currentQuestion+1}/${quizData.length}`;
+  updateQuestionNav();
+}
+
+// Select option
+function selectOption(idx,btn){
+  const q=quizData[currentQuestion];
+  Array.from(optionsEl.children).forEach(b=>b.disabled=true);
+  userAnswers[currentQuestion]=idx;
+  Array.from(optionsEl.children).forEach((b,i)=>{
+    if(i===q.answer) b.classList.add('correct');
+    else if(i===idx) b.classList.add('wrong');
+    else b.classList.add('blur');
+  });
+  explanationEl.textContent=q.explanation;
+  nextBtn.style.display='inline-block';
+  // Mini navigator animation
+  const navBtn = questionButtonsContainer.children[currentQuestion];
+  navBtn.classList.remove('flash-correct','flash-wrong');
+  if(idx===q.answer) navBtn.classList.add('flash-correct');
+  else navBtn.classList.add('flash-wrong');
+  setTimeout(updateQuestionNav,500);
+}
+
+// Next question
+nextBtn.addEventListener('click',()=>{
+  currentQuestion++;
+  if(currentQuestion<quizData.length) loadQuestion();
+  else showScore();
+});
+
+// Skip to end
+skipBtn.addEventListener('click', showScore);
+
+// Show score and review
+function showScore(){
+  clearInterval(timer);
+  questionEl.style.display='none'; optionsEl.style.display='none'; explanationEl.style.display='none';
+  nextBtn.style.display='none'; skipBtn.style.display='none';
+  scoreContainer.style.display='block';
+  score=0;
+  userAnswers.forEach((ans,i)=>{if(ans===quizData[i].answer) score++;});
+  scoreContainer.innerHTML=`You scored ${score} out of ${quizData.length} in ${timeSpent} seconds`;
+  reviewContainer.style.display='block';
+  reviewContainer.innerHTML='<button id="download-tsv">Download TSV Report</button>';
+  quizData.forEach((q,i)=>{
+    const div=document.createElement('div'); div.classList.add('review-item');
+    if(userAnswers[i]===q.answer) div.classList.add('correct'); else div.classList.add('wrong');
+    div.innerHTML=`<strong>Q${i+1}:</strong> ${q.question}<br>
+                   <strong>Your Answer:</strong> ${userAnswers[i]!==null?q.options[userAnswers[i]]:'No answer'}<br>
+                   <strong>Correct Answer:</strong> ${q.options[q.answer]}<br>
+                   <em>${q.explanation}</em>`;
+    reviewContainer.appendChild(div);
+  });
+  // Attach TSV download handler
+  document.getElementById('download-tsv').addEventListener('click',downloadTSV);
+}
+
+// Download TSV report
+function downloadTSV(){
+  let tsv='Question\tYour Answer\tCorrect Answer\tCorrect?\tDifficulty\tTopic\tSubunit\tExplanation\n';
+  quizData.forEach((q,i)=>{
+    const yourAns = userAnswers[i]!==null?q.options[userAnswers[i]]:'No answer';
+    const correctAns = q.options[q.answer];
+    const correct = (userAnswers[i]===q.answer)?'Yes':'No';
+    const difficulty = q.difficulty || '';
+    const topic = q.topic || '';
+    const subunit = q.subunit || '';
+    tsv += `"${q.question}"\t"${yourAns}"\t"${correctAns}"\t${correct}\t${difficulty}\t${topic}\t${subunit}\t"${q.explanation}"\n`;
+  });
+  const blob = new Blob([tsv], {type:'text/tab-separated-values'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'quiz_report.tsv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>

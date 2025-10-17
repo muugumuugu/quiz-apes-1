@@ -1,0 +1,605 @@
+{
+  "unit": "Ecosystems",
+    "questions": [
+      {
+        "id": 1,
+        "question": "A temperate forest experiences a surge in herbivore populations after a decline in apex predators. Which cascading ecosystem effects are most likely?",
+        "options": [
+          "Primary productivity increases due to reduced competition among plants",
+          "Defoliation reduces plant diversity, alters nutrient cycling, and affects soil fertility",
+          "Decomposers decline drastically due to herbivore activity",
+          "Energy flow efficiency improves through increased herbivore biomass"
+        ],
+        "answer": 1,
+        "explanation": "Predator decline leads to overpopulation of herbivores, causing excessive grazing. This defoliation reduces plant diversity, changes nutrient cycling rates, and impacts soil fertility. Decomposers may initially increase due to litter fall, but the long-term trophic cascade decreases ecosystem stability."
+      },
+      {
+        "id": 2,
+        "question": "Excess nitrogen and phosphorus from agricultural runoff enter a freshwater lake. Which multi-layered ecosystem processes are triggered?",
+        "options": [
+          "Algal blooms enhance oxygen availability for fish",
+          "Eutrophication leads to hypoxia, altering trophic interactions and nutrient cycling",
+          "Nutrient enrichment strengthens the top predator populations",
+          "Primary producers shift towards nitrogen-fixing species exclusively"
+        ],
+        "answer": 1,
+        "explanation": "Excess nutrients cause algal blooms. When algae die, decomposition consumes oxygen, resulting in hypoxic conditions that reduce fish and zooplankton populations. This shifts trophic interactions and disrupts nutrient cycling, demonstrating a multi-level feedback loop."
+      },
+      {
+        "id": 3,
+        "question": "After a wildfire, a grassland undergoes rapid colonization by pioneer species. Which succession type is occurring, and what ecosystem processes facilitate it?",
+        "options": [
+          "Primary succession with soil formation by decomposers",
+          "Secondary succession facilitated by surviving soil seed bank and microbial communities",
+          "Climax community formation driven by nutrient input",
+          "Tertiary succession dependent on animal recolonization"
+        ],
+        "answer": 1,
+        "explanation": "Because soil remains after the wildfire, secondary succession occurs. Pioneer species like grasses stabilize soil, fix nutrients, and enhance microbial activity, paving the way for intermediate and climax species. Energy flow and nutrient cycling gradually restore ecosystem function."
+      },
+      {
+        "id": 4,
+        "question": "In a complex food web, the removal of a keystone predator results in:",
+        "options": [
+          "Stabilization of herbivore populations",
+          "Mesopredator release causing cascading effects on prey and vegetation",
+          "Increase in primary productivity due to predator absence",
+          "Reduction in all trophic levels equally"
+        ],
+        "answer": 1,
+        "explanation": "Keystone predators regulate mesopredators and herbivores. Their removal allows mesopredator populations to surge, leading to overconsumption of prey species. This indirect effect reduces plant diversity, disrupts energy flow, and destabilizes the ecosystem."
+      },
+      {
+        "id": 5,
+        "question": "15N-labeled ammonium is added to a pond and later detected in algae, zooplankton, and sediments. What ecosystem principles does this demonstrate?",
+        "options": [
+          "The linear, unidirectional flow of nutrients",
+          "Nutrient cycling and trophic transfer in aquatic ecosystems",
+          "Immediate depletion of nutrients by primary producers",
+          "Exclusive nitrogen fixation by bacteria"
+        ],
+        "answer": 1,
+        "explanation": "The labeled nitrogen moves through multiple trophic levels: algae uptake, zooplankton consumption, and sediment incorporation. This highlights the integration of nutrient cycling and energy flow, demonstrating ecosystem interdependence and the coupling of biotic and abiotic processes."
+      },
+    {
+      "id": 6,
+      "question": "Continuous monoculture in agricultural land reduces soil nitrogen and phosphorus. Which integrated management strategy best mitigates this impact?",
+      "options": [
+        "Increased chemical fertilizer application every season",
+        "Incorporating legumes, cover crops, and crop rotation to restore fertility",
+        "Leaving fields fallow indefinitely",
+        "Irrigating extensively to leach nutrients"
+      ],
+      "answer": 1,
+      "explanation": "Monoculture depletes soil nutrients and microbial diversity. Legumes fix atmospheric nitrogen, cover crops protect soil and improve organic matter, and crop rotation reduces pest cycles and restores nutrient balance, maintaining ecosystem services in agroecosystems."
+    },
+    {
+      "id": 7,
+      "question": "Climate warming causes drought in a temperate forest. Which multi-level ecosystem responses are expected?",
+      "options": [
+        "Herbivore populations increase due to reduced plant defenses",
+        "Drought-tolerant plant species replace sensitive species, altering habitat and trophic dynamics",
+        "Decomposer activity accelerates, improving nutrient cycling",
+        "Predator populations stabilize regardless of prey decline"
+      ],
+      "answer": 1,
+      "explanation": "Reduced water availability stresses sensitive species, causing species turnover. Herbivore populations decline if their food plants are affected, predators adjust accordingly, and nutrient cycling slows due to reduced litter and decomposition, demonstrating interconnected ecosystem effects."
+    },
+    {
+      "id": 8,
+      "question": "Loss of 40% of a wetland leads to:",
+      "options": [
+        "Increased species richness due to open habitats",
+        "Decline in productivity, carbon storage, and nutrient filtration",
+        "Enhanced sediment deposition downstream",
+        "Improved water quality due to reduced vegetation"
+      ],
+      "answer": 1,
+      "explanation": "Wetlands provide critical ecosystem services: habitat, productivity, carbon sequestration, and nutrient filtration. Partial loss reduces these functions, causing cascading impacts on biodiversity, water quality, and climate regulation."
+    },
+    {
+      "id": 9,
+      "question": "Invasive rats reduce bird populations on islands. Which ecological concept does this illustrate?",
+      "options": [
+        "Direct competition among rats and plants",
+        "Indirect trophic effects altering seed dispersal and plant community composition",
+        "Primary productivity increase due to reduced herbivory",
+        "Nutrient cycling acceleration"
+      ],
+      "answer": 1,
+      "explanation": "By preying on birds, invasive rats reduce seed dispersal, indirectly affecting plant communities. This demonstrates interdependence and the propagation of effects through multiple trophic levels in an ecosystem."
+    },
+    {
+      "id": 10,
+      "question": "Introduction of an apex predator in a lake reduces mid-level fish populations. What multi-layered effects occur?",
+      "options": [
+        "Phytoplankton decrease due to increased grazing",
+        "Zooplankton increase as mid-level fish decline, potentially causing phytoplankton blooms",
+        "Primary producers remain unaffected",
+        "Nutrient cycling is eliminated entirely"
+      ],
+      "answer": 1,
+      "explanation": "Top-down control reduces mid-level fish, allowing zooplankton populations to increase. Increased grazing on phytoplankton may stabilize or destabilize algal populations. Nutrient cycling adjusts based on altered trophic interactions."
+    },
+    {
+      "id": 11,
+      "question": "Following a volcanic eruption, lichens and mosses colonize bare rock. Which process is demonstrated?",
+      "options": [
+        "Primary succession initiating soil formation",
+        "Secondary succession facilitated by surviving seeds",
+        "Climax community establishment",
+        "Disturbance-mediated nutrient depletion"
+      ],
+      "answer": 0,
+      "explanation": "Primary succession occurs on bare substrates. Pioneer species like lichens and mosses weather rock, accumulate organic matter, and prepare the site for later species, demonstrating ecosystem establishment from abiotic conditions."
+    },
+    {
+      "id": 12,
+      "question": "After forest clear-cutting, invasive grasses dominate. Which multi-layered effects are expected?",
+      "options": [
+        "Tree seedlings regenerate faster due to reduced competition",
+        "Altered nutrient cycling and competitive suppression of native species",
+        "Soil fertility increases due to invasive litter",
+        "Herbivore populations remain stable"
+      ],
+      "answer": 1,
+      "explanation": "Invasive grasses outcompete seedlings, change litter quality, and affect nutrient availability. This alters herbivore food resources and ecosystem trajectories, highlighting indirect and cascading effects."
+    },
+    {
+      "id": 13,
+      "question": "A population exceeds carrying capacity due to abundant resources. Which sequence is most likely?",
+      "options": [
+        "Stable growth without impact on resources",
+        "Overshoot followed by resource depletion and population crash",
+        "Immediate adaptation to increased carrying capacity",
+        "Energy transfer efficiency increases"
+      ],
+      "answer": 1,
+      "explanation": "Populations temporarily overshoot carrying capacity (K), leading to resource scarcity. Mortality rises, populations decline, and ecosystem energy flow is disrupted temporarily."
+    },
+    {
+      "id": 14,
+      "question": "Fire suppression in a grassland leads to woody plant encroachment. Which ecological principle is demonstrated?",
+      "options": [
+        "Disturbances maintain community composition",
+        "Primary productivity decreases irreversibly",
+        "Nutrient cycling ceases completely",
+        "Ecosystem function is enhanced without disturbance"
+      ],
+      "answer": 0,
+      "explanation": "Fire acts as a disturbance maintaining grassland dominance. Suppression allows shrubs and trees to establish, shifting community composition, altering light and nutrient dynamics, and demonstrating the role of disturbances in ecosystem regulation."
+    },
+    {
+      "id": 15,
+      "question": "A wetland experiences seasonal flooding. Which stabilizing effect occurs on plant and animal communities?",
+      "options": [
+        "Negative feedback adjusts populations and resource use",
+        "Primary productivity is eliminated",
+        "Species are forced to migrate permanently",
+        "Abiotic factors override biotic adaptation"
+      ],
+      "answer": 0,
+      "explanation": "Seasonal flooding stabilizes populations through negative feedback. Flood-tolerant plants survive, animals adjust breeding cycles, and overall ecosystem resilience is maintained by preventing dominance and allowing co-existence."
+    },
+    {
+      "id": 16,
+      "question": "Urbanization fragments a forest. Which multi-layered ecological effects occur?",
+      "options": [
+        "Smaller patches enhance species diversity",
+        "Edge effects, microclimate alteration, and reduced gene flow decrease biodiversity",
+        "Primary producers dominate due to increased sunlight",
+        "Herbivore populations increase uniformly"
+      ],
+      "answer": 1,
+      "explanation": "Fragmentation reduces patch size, isolates populations, increases edge effects (light, wind, invasives), alters microclimate, and causes declines in sensitive species while generalists persist, demonstrating cascading ecological impacts."
+    },
+    {
+      "id": 17,
+      "question": "Overfishing apex predators in a marine ecosystem results in:",
+      "options": [
+        "Trophic cascade with mesopredator release and prey decline",
+        "Increased biodiversity due to predator absence",
+        "Primary production collapse",
+        "No effect on ecosystem function"
+      ],
+      "answer": 0,
+      "explanation": "Removing apex predators allows mid-level predators to increase (mesopredator release), overconsuming prey, reducing biodiversity, and disrupting ecosystem balance."
+    },
+    {
+      "id": 18,
+      "question": "Logging reduces forest canopy cover, increasing light penetration. Which effects on understory plants are expected?",
+      "options": [
+        "Shade-tolerant species thrive",
+        "Sun-loving opportunistic species establish, altering competitive dynamics and succession trajectories",
+        "Primary productivity decreases universally",
+        "Herbivore populations remain unaffected"
+      ],
+      "answer": 1,
+      "explanation": "Increased light favors sun-loving and invasive species. Shade-tolerant plants decline, altering community composition and succession dynamics, illustrating multi-layered ecosystem responses to abiotic changes."
+    },
+    {
+      "id": 19,
+      "question": "A river receives untreated sewage. Dissolved oxygen declines, causing fish kills. Which ecosystem concept is illustrated?",
+      "options": [
+        "Anthropogenic impacts disrupt oxygen-dependent trophic interactions",
+        "Nutrient enrichment stabilizes primary production",
+        "Fish populations adapt without impact",
+        "Decomposers are unaffected"
+      ],
+      "answer": 0,
+      "explanation": "Organic pollution increases decomposition, consuming oxygen, leading to hypoxia and fish mortality. Trophic interactions and nutrient cycling are disrupted, highlighting human impacts on ecosystem stability."
+    },
+    {
+      "id": 20,
+      "question": "In a desert ecosystem, prolonged rainfall triggers a sudden herbivore population boom. Which sequence best demonstrates ecosystem response?",
+      "options": [
+        "Boom phase with resource overshoot followed by bust due to resource depletion",
+        "Population remains stable due to adaptation",
+        "Nutrient cycling collapses permanently",
+        "Primary productivity is unaffected"
+      ],
+      "answer": 0,
+      "explanation": "Desert ecosystems respond rapidly to resource pulses. Abundant rainfall allows herbivore populations to overshoot, leading to eventual resource depletion and population decline, demonstrating natural boom-bust dynamics."
+    },
+    {
+      "id": 21,
+      "question": "A coastal mangrove experiences reduced sediment deposition due to upstream damming. Which cascading effects occur?",
+      "options": [
+        "Mangrove expansion due to decreased competition",
+        "Coastal erosion, reduced habitat complexity, and altered nutrient cycling",
+        "Primary production increases due to sediment loss",
+        "Fish populations are unaffected"
+      ],
+      "answer": 1,
+      "explanation": "Sediment reduction limits mangrove growth, decreases habitat complexity, reduces nursery areas for fish, and alters nutrient storage, demonstrating interconnected ecosystem processes influenced by human activity."
+    },
+    {
+      "id": 22,
+      "question": "In temperate lakes, introduction of non-native species such as zebra mussels affects ecosystems by:",
+      "options": [
+        "Enhancing native species richness",
+        "Filtering plankton, altering nutrient cycles, and causing cascading trophic changes",
+        "Increasing primary productivity uniformly",
+        "Stabilizing fish populations"
+      ],
+      "answer": 1,
+      "explanation": "Zebra mussels filter plankton, reducing food for native species, changing nutrient dynamics, and affecting higher trophic levels, illustrating the ripple effects of invasive species on ecosystem function."
+    },
+    {
+      "id": 23,
+      "question": "In a prairie ecosystem, controlled burns are implemented. Which multi-layered effects occur?",
+      "options": [
+        "Nutrient release from litter enhances soil fertility, maintains grassland species, and reduces woody encroachment",
+        "Primary productivity is destroyed permanently",
+        "All herbivore populations decline uniformly",
+        "Decomposer activity halts completely"
+      ],
+      "answer": 0,
+      "explanation": "Controlled burns release nutrients from dead plant matter, favor grassland species adapted to fire, suppress woody plants, and maintain ecosystem stability, demonstrating the role of managed disturbances in shaping ecosystems."
+    },
+    {
+      "id": 24,
+      "question": "Tropical rainforest fragmentation results in:",
+      "options": [
+        "Edge effects increasing light and wind penetration, altering microclimate, and reducing biodiversity",
+        "Improved habitat connectivity",
+        "Uniform increase in primary productivity",
+        "All species adapting seamlessly to smaller patches"
+      ],
+      "answer": 0,
+      "explanation": "Fragmentation creates edges with altered light, humidity, and temperature, favoring generalist species and reducing specialist populations. Connectivity declines, causing genetic isolation and trophic disruptions."
+    },
+    {
+      "id": 25,
+      "question": "During seasonal algal blooms in lakes, oxygen levels decline at night. Which ecosystem principles are illustrated?",
+      "options": [
+        "Diurnal oxygen fluctuations reflect energy flow, primary productivity, and respiration dynamics",
+        "Algae fix carbon and nutrients exclusively at night",
+        "Fish populations are unaffected",
+        "Nutrient cycling is static"
+      ],
+      "answer": 0,
+      "explanation": "Photosynthesis during the day increases oxygen, while respiration at night consumes oxygen. These fluctuations demonstrate the interdependence of energy flow, primary productivity, and ecosystem respiration, illustrating temporal ecosystem dynamics."
+    },
+    {
+      "id": 26,
+      "question": "Excessive fertilizer runoff into a freshwater lake triggers eutrophication. Which multi-level effects occur?",
+      "options": [
+        "Algal blooms, hypoxia, fish kills, and altered nutrient cycling",
+        "Primary production decreases steadily",
+        "Biodiversity increases due to abundant nutrients",
+        "Decomposers are unaffected"
+      ],
+      "answer": 0,
+      "explanation": "Nutrient enrichment stimulates algal blooms. Decomposition of algae consumes oxygen, causing hypoxia and mortality in fish and other aerobic organisms, disrupting energy flow and nutrient cycles."
+    },
+    {
+      "id": 27,
+      "question": "In an ecosystem, removal of detritivores leads to:",
+      "options": [
+        "Accumulation of organic matter, slowed nutrient cycling, and reduced primary productivity",
+        "Immediate collapse of primary producers",
+        "No impact on ecosystem functioning",
+        "Increase in apex predator populations"
+      ],
+      "answer": 0,
+      "explanation": "Detritivores decompose organic matter, returning nutrients to soil. Their removal slows nutrient cycling, reduces soil fertility, and indirectly affects plant growth and higher trophic levels."
+    },
+    {
+      "id": 28,
+      "question": "A kelp forest is overgrazed by sea urchins after predator decline. Which ecosystem changes occur?",
+      "options": [
+        "Loss of kelp canopy, reduced biodiversity, and altered carbon storage",
+        "Primary productivity remains unchanged",
+        "Herbivore populations decline naturally",
+        "No effect on nutrient cycling"
+      ],
+      "answer": 0,
+      "explanation": "Sea urchin overpopulation removes kelp, reducing habitat for fish and invertebrates, lowering biodiversity, and diminishing carbon sequestration, illustrating trophic cascade effects."
+    },
+    {
+      "id": 29,
+      "question": "Permafrost thaw releases stored carbon. Which ecological consequences are expected?",
+      "options": [
+        "Increased greenhouse gas emissions, feedback to climate change, and altered nutrient cycles",
+        "Enhanced plant growth uniformly",
+        "Ecosystem resilience is unaffected",
+        "No effect on soil microbes"
+      ],
+      "answer": 0,
+      "explanation": "Thawing permafrost releases CO₂ and CH₄, contributing to global warming. Nutrient release alters soil microbial activity and plant growth patterns, demonstrating interactions between abiotic and biotic components."
+    },
+    {
+      "id": 30,
+      "question": "In a desert food web, loss of a keystone rodent species would likely result in:",
+      "options": [
+        "Altered plant seed dispersal, predator population decline, and shifts in competitive species",
+        "Immediate desertification",
+        "Herbivore populations increasing uniformly",
+        "No effect on energy flow"
+      ],
+      "answer": 0,
+      "explanation": "Keystone species have disproportionate ecological effects. Rodents disperse seeds and provide prey. Their loss disrupts plant recruitment and predator-prey dynamics, demonstrating interdependence."
+    },
+    {
+      "id": 31,
+      "question": "A boreal forest experiences longer fire seasons due to climate change. Which ecosystem consequences are expected?",
+      "options": [
+        "Altered successional trajectories, soil nutrient loss, and changes in species composition",
+        "Primary productivity increases permanently",
+        "Herbivore populations remain stable",
+        "Decomposition ceases"
+      ],
+      "answer": 0,
+      "explanation": "Increased fire frequency alters succession, removes organic matter, changes soil chemistry, and favors fire-adapted species, demonstrating how climate change interacts with disturbance regimes."
+    },
+    {
+      "id": 32,
+      "question": "Ocean acidification reduces coral calcification. Which multi-layered effects occur?",
+      "options": [
+        "Coral decline, loss of habitat for reef fish, and reduced coastal protection",
+        "Primary productivity remains unaffected",
+        "Predator populations increase due to more fish",
+        "Nutrient cycling accelerates uniformly"
+      ],
+      "answer": 0,
+      "explanation": "Lower pH reduces coral growth, degrading reef structure. Fish dependent on corals lose habitat, altering food webs and reducing ecosystem services like coastal protection and biodiversity."
+    },
+    {
+      "id": 33,
+      "question": "Overgrazing in savannas leads to:",
+      "options": [
+        "Soil erosion, loss of native grasses, invasive species establishment, and altered nutrient cycling",
+        "Enhanced productivity due to disturbance",
+        "Uniform growth of trees",
+        "Herbivore populations stabilize naturally"
+      ],
+      "answer": 0,
+      "explanation": "Excessive herbivory removes protective plant cover, increasing erosion, allowing invasives to establish, reducing soil fertility, and affecting ecosystem resilience."
+    },
+    {
+      "id": 34,
+      "question": "Introduction of nitrogen-fixing crops in rotation affects soil ecosystems by:",
+      "options": [
+        "Increasing nitrogen availability, enhancing microbial activity, and improving subsequent crop yields",
+        "Reducing microbial diversity",
+        "Depleting soil phosphorus uniformly",
+        "No effect on nutrient cycling"
+      ],
+      "answer": 0,
+      "explanation": "Nitrogen-fixing plants enrich soil nitrogen, stimulating microbial communities, which enhance nutrient cycling and promote growth in following crops, demonstrating ecosystem interdependence."
+    },
+    {
+      "id": 35,
+      "question": "Melting glaciers introduce cold, nutrient-rich water into oceans. Which ecosystem effect is expected?",
+      "options": [
+        "Phytoplankton bloom, supporting higher trophic levels and altering carbon flux",
+        "Immediate collapse of marine productivity",
+        "Marine species remain unaffected",
+        "Herbivore populations decrease uniformly"
+      ],
+      "answer": 0,
+      "explanation": "Nutrient influx stimulates primary producers, supporting zooplankton and fish, altering energy flow and carbon sequestration, illustrating abiotic-biotic interaction."
+    },
+    {
+      "id": 36,
+      "question": "Deforestation alters local rainfall patterns. Which feedback loop is demonstrated?",
+      "options": [
+        "Reduced transpiration lowers precipitation, causing further vegetation stress",
+        "Rainfall increases due to exposed soil",
+        "Ecosystem productivity rises",
+        "Nutrient cycling accelerates"
+      ],
+      "answer": 0,
+      "explanation": "Vegetation regulates local climate via transpiration. Loss reduces moisture recycling, creating a positive feedback loop exacerbating drought stress and altering ecosystem dynamics."
+    },
+    {
+      "id": 37,
+      "question": "A river dam blocks migratory fish species. Which cascading ecosystem effects occur?",
+      "options": [
+        "Altered food webs, nutrient redistribution upstream, and riparian plant community changes",
+        "Immediate restoration of biodiversity",
+        "Primary productivity is uniformly enhanced",
+        "No effect on sediment flow"
+      ],
+      "answer": 0,
+      "explanation": "Migratory fish provide nutrients and energy transfer between ecosystems. Blocking them changes food webs, sediment and nutrient deposition, and riparian plant dynamics, illustrating ecosystem connectivity."
+    },
+    {
+      "id": 38,
+      "question": "In tundra ecosystems, increased snow cover due to climate variability can result in:",
+      "options": [
+        "Delayed plant growth, altered herbivore populations, and shifts in predator-prey interactions",
+        "Enhanced primary productivity year-round",
+        "Uniform species adaptation",
+        "No effect on nutrient cycling"
+      ],
+      "answer": 0,
+      "explanation": "Snow cover alters growing seasons, affecting plant phenology, herbivore food availability, and predator hunting success, demonstrating seasonal ecosystem interdependence."
+    },
+    {
+      "id": 39,
+      "question": "Acid rain from industrial emissions reduces soil pH. Which effects cascade through the ecosystem?",
+      "options": [
+        "Reduced nutrient availability, impaired plant growth, altered microbial communities, and trophic disruption",
+        "Enhanced soil fertility",
+        "Primary productivity increases uniformly",
+        "No effect on aquatic ecosystems"
+      ],
+      "answer": 0,
+      "explanation": "Lowered soil pH leaches essential nutrients, affects plant health, modifies microbial composition, and indirectly impacts herbivores and higher trophic levels, illustrating cross-level ecosystem impacts."
+    },
+    {
+      "id": 40,
+      "question": "Introduction of a non-native predator in a pond ecosystem causes:",
+      "options": [
+        "Decline of native prey, altered trophic interactions, and potential ecosystem regime shift",
+        "Increase in native species diversity",
+        "No change in energy flow",
+        "Primary productivity collapses immediately"
+      ],
+      "answer": 0,
+      "explanation": "Non-native predators can outcompete or decimate prey, disrupting food webs and energy flow, potentially leading to alternative stable states or regime shifts."
+    },
+    {
+      "id": 41,
+      "question": "Removal of large herbivores in savannas results in:",
+      "options": [
+        "Vegetation overgrowth, woody plant encroachment, and changes in fire regimes",
+        "Herbivore populations increasing",
+        "Primary productivity declining permanently",
+        "No effect on nutrient cycles"
+      ],
+      "answer": 0,
+      "explanation": "Large herbivores control plant biomass and composition. Their absence allows shrubs and trees to encroach, changing fire frequency and nutrient dynamics, illustrating top-down regulation."
+    },
+    {
+      "id": 42,
+      "question": "A coral reef experiences bleaching due to elevated sea temperatures. Which interconnected effects occur?",
+      "options": [
+        "Loss of symbiotic algae reduces coral growth, fish habitat declines, and ecosystem services are disrupted",
+        "Corals adapt instantly without ecological consequences",
+        "Herbivore populations increase uniformly",
+        "Primary productivity remains stable"
+      ],
+      "answer": 0,
+      "explanation": "Bleaching removes algae, reducing coral energy acquisition and growth. Fish lose habitat, biodiversity declines, and ecosystem services like coastal protection are affected, showing cascading impacts."
+    },
+    {
+      "id": 43,
+      "question": "Removal of riparian vegetation along a stream causes:",
+      "options": [
+        "Increased water temperature, reduced shade-tolerant species, and altered nutrient inputs",
+        "Enhanced biodiversity",
+        "Primary productivity stabilizes",
+        "No impact on aquatic organisms"
+      ],
+      "answer": 0,
+      "explanation": "Riparian plants regulate temperature, shade, and nutrient input. Their loss affects aquatic species, decomposition rates, and energy flow, demonstrating the importance of habitat connectivity."
+    },
+    {
+      "id": 44,
+      "question": "Overharvesting of a keystone predator in a kelp forest leads to:",
+      "options": [
+        "Sea urchin explosion, kelp decline, reduced biodiversity, and altered carbon cycling",
+        "Uniform growth of all species",
+        "Primary productivity increases permanently",
+        "No effect on ecosystem function"
+      ],
+      "answer": 0,
+      "explanation": "Keystone predator removal triggers trophic cascades. Sea urchins overgraze kelp, reducing habitat and biodiversity, demonstrating interdependent ecosystem structure."
+    },
+    {
+      "id": 45,
+      "question": "In a temperate forest, selective logging alters light availability. Which ecosystem effect occurs?",
+      "options": [
+        "Promotes growth of shade-intolerant species, shifts community composition, and modifies succession trajectories",
+        "Primary productivity declines permanently",
+        "Herbivore populations remain unaffected",
+        "Soil nutrient cycling ceases"
+      ],
+      "answer": 0,
+      "explanation": "Increased light favors sun-loving species, alters competitive dynamics, and influences succession, illustrating indirect effects of human disturbance."
+    },
+    {
+      "id": 46,
+      "question": "Construction of a highway through a wetland leads to fragmentation. Which cascading effects occur?",
+      "options": [
+        "Reduced habitat connectivity, altered hydrology, increased edge effects, and decreased biodiversity",
+        "Enhanced ecosystem services",
+        "Uniform primary productivity",
+        "No effect on species composition"
+      ],
+      "answer": 0,
+      "explanation": "Fragmentation reduces dispersal and gene flow, changes water flow, exposes edges to stressors, and lowers biodiversity, showing the interconnected nature of ecosystems."
+    },
+    {
+      "id": 47,
+      "question": "Overapplication of nitrogen fertilizer causes nitrate leaching into groundwater. Which ecosystem and human health impacts occur?",
+      "options": [
+        "Eutrophication downstream, reduced biodiversity, and risk of methemoglobinemia in humans",
+        "Immediate ecosystem recovery",
+        "Primary productivity increases sustainably",
+        "No effect on food webs"
+      ],
+      "answer": 0,
+      "explanation": "Excess nitrogen causes nutrient pollution, promoting algal blooms, oxygen depletion, biodiversity loss, and contaminates drinking water, showing linkages between ecosystem processes and human health."
+    },
+    {
+      "id": 48,
+      "question": "A mangrove forest is cleared for shrimp aquaculture. Which multi-layered ecosystem effects occur?",
+      "options": [
+        "Loss of carbon storage, coastal protection, nursery habitat, and altered sediment/nutrient dynamics",
+        "Enhanced fish populations permanently",
+        "Primary productivity increases sustainably",
+        "No effect on local climate"
+      ],
+      "answer": 0,
+      "explanation": "Mangroves sequester carbon, buffer coasts, provide fish nurseries, and stabilize sediments. Their removal disrupts multiple ecosystem services and energy/nutrient flow."
+    },
+    {
+      "id": 49,
+      "question": "In a grassland, prolonged drought reduces plant cover. Which cascading effects are observed?",
+      "options": [
+        "Herbivore declines, soil erosion, altered nutrient cycling, and increased vulnerability to invasive species",
+        "Primary productivity remains stable",
+        "Herbivore populations increase",
+        "No effect on nutrient cycles"
+      ],
+      "answer": 0,
+      "explanation": "Drought reduces photosynthesis and plant biomass, affecting herbivores, destabilizing soils, slowing nutrient cycling, and opening niches for invasive species."
+    },
+    {
+      "id": 50,
+      "question": "In a river ecosystem, dam removal restores flow. Which integrated ecosystem responses occur?",
+      "options": [
+        "Re-established connectivity, sediment/nutrient redistribution, fish migration recovery, and improved biodiversity",
+        "Immediate collapse of aquatic communities",
+        "Primary productivity remains unchanged",
+        "No effect on trophic dynamics"
+      ],
+      "answer": 0,
+      "explanation": "Restoring flow reconnects habitats, redistributes sediments and nutrients, allows migratory species to return, and rebalances trophic interactions, illustrating ecosystem resilience and interdependence."
+    }
+  ]
+}

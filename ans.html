@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutor Hints - Sidebar Matrix</title>
+<style>
+body {
+  margin:0; padding:0;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color:#d0f0c0;
+  display:flex;
+  height:100vh;
+}
+
+/* Sidebar as auto-fit matrix, no scrolling */
+#sidebar {
+  width:30%;
+  background-color:#e6f2d9;
+  padding:20px;
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(20px, 1fr));
+  gap:10px;
+  border-radius:15px;
+  box-sizing:border-box;
+  align-content:start;
+}
+
+
+/* Small circular buttons */
+#sidebar button {
+  width:100%; height:0;
+  padding-bottom:100%; /* make perfect circle */
+  border:none; border-radius:50%;
+  cursor:pointer; background-color:#c8e6c9;
+  font-weight:bold; font-size:0.9em;
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.2s ease;
+  position:relative;
+}
+#sidebar button span {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+}
+#sidebar button:hover { background-color:#a5d6a7; }
+#sidebar button.active { background-color:#4caf50; color:#fff; transform:scale(1.2); }
+
+/* Hint display area */
+#hint-area {
+  flex-grow:1;
+  padding:20px 40px;
+  overflow-y:auto;
+}
+.hint-card {
+  background-color:#e8f5e9;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  margin-bottom:15px;
+  cursor:pointer;
+  transition:all 0.2s ease;
+}
+.hint-card.collapsed { 
+  max-height: 60px; 
+  overflow: hidden; 
+}
+
+.hint-card.expanded { 
+  max-height: 500px; /* or any height you prefer */
+  overflow-y: auto;   /* enable vertical scroll when content overflows */
+}
+
+.hint-card.selected { border: 2px solid #4caf50; box-shadow:0 6px 12px rgba(0,0,0,0.2); }
+.hint-card strong { color:#2e7d32; font-size:1.05em; display:block; margin-bottom:8px; }
+</style>
+</head>
+<body>
+
+<div id="sidebar"></div>
+<div id="hint-area"></div>
+
+<script>
+// JSON with question + hint
+const tutorHintsJSON =[
+  {
+    "id": 1,
+    "question": "A temperate forest experiences a surge in herbivore populations after predator decline. Which cascading effects are most likely?",
+    "hint": "<p><strong>Introduction:</strong> Apex predators regulate herbivore populations, maintaining plant diversity and ecosystem stability. Predator loss can cause herbivore overpopulation, triggering trophic cascades.</p><p><strong>Mechanisms:</strong></p><ul><li>Overbrowsing reduces palatable plants and alters successional patterns.</li><li>Changes in canopy structure affect understory light and microclimate.</li><li>Reduced litter and organic matter disrupt nutrient cycling and microbial activity.</li></ul><p><strong>Abiotic Interactions:</strong> Soil temperature, moisture, and light availability shift due to vegetation changes, affecting decomposition and microhabitats.</p><p><strong>Real-world Example:</strong> Yellowstone: wolf removal → elk overpopulation → willow/aspen decline → reduced bird and beaver habitats. Wolf reintroduction restored balance.</p><p><strong>Key Takeaways:</strong> Predator loss illustrates interdependence; herbivore surges cascade through plants, decomposers, and secondary consumers.</p>"
+  },
+  {
+    "id": 2,
+    "question": "Which biome exhibits the highest net primary productivity per unit area and why?",
+    "hint": "<p><strong>Introduction:</strong> Net primary productivity (NPP) represents the rate at which plants synthesize chemical energy minus the energy used for respiration.</p><p><strong>Influencing Factors:</strong></p><ul><li>Temperature: Warm temperatures enhance metabolic activity.</li><li>Water availability: Ample precipitation supports growth.</li><li>Sunlight: Constant light promotes photosynthesis.</li><li>Soil nutrients: Rich soils support dense plant communities.</li></ul><p><strong>Example:</strong> Tropical rainforests have high NPP due to year-round warmth, rainfall, and nutrient cycling. Tundra has low NPP due to cold and short growing seasons.</p><p><strong>Key Takeaways:</strong> Biomes with optimal temperature, sunlight, and water show the highest energy capture and biomass accumulation.</p>"
+  },
+  {
+    "id": 3,
+    "question": "Explain how the 10% rule of energy transfer affects food chain length in ecosystems.",
+    "hint": "<p><strong>Introduction:</strong> The 10% rule states that only about 10% of energy at one trophic level is passed to the next; the rest is lost as heat, respiration, or inefficiencies.</p><p><strong>Implications:</strong></p><ul><li>Energy pyramids narrow sharply at higher trophic levels.</li><li>Top predators require large territories to access sufficient energy.</li><li>Long food chains are rare due to cumulative energy loss.</li></ul><p><strong>Example:</strong> In aquatic systems, algae support zooplankton, small fish, larger fish, and apex predators, with energy diminishing at each transfer.</p><p><strong>Key Takeaways:</strong> Energy transfer inefficiency limits food chain length and biomass at higher trophic levels.</p>"
+  },
+  {
+    "id": 4,
+    "question": "Which process primarily drives the cycling of carbon through terrestrial ecosystems?",
+    "hint": "<p><strong>Introduction:</strong> Carbon cycles through ecosystems via photosynthesis, respiration, decomposition, and combustion.</p><p><strong>Mechanisms:</strong></p><ul><li>Photosynthesis: Plants fix atmospheric CO₂ into organic molecules.</li><li>Respiration: Organisms release CO₂ back into the atmosphere.</li><li>Decomposition: Microbes recycle carbon from dead matter into soil and atmosphere.</li><li>Combustion: Burning fossil fuels or biomass releases CO₂ rapidly.</li></ul><p><strong>Example:</strong> Forest growth captures carbon, while wildfires or deforestation release large amounts back into the atmosphere.</p><p><strong>Key Takeaways:</strong> Carbon cycling balances between storage in biomass/soil and release via respiration and combustion.</p>"
+  },
+  {
+    "id": 5,
+    "question": "In a freshwater lake, nutrient enrichment leads to algal blooms. Which ecological consequence is most significant?",
+    "hint": "<p><strong>Introduction:</strong> Eutrophication occurs when excess nitrogen and phosphorus fuel algal overgrowth, disrupting aquatic ecosystems.</p><p><strong>Mechanisms:</strong></p><ul><li>Algal blooms reduce light penetration, impairing photosynthesis in submerged plants.</li><li>Decomposition of dead algae depletes dissolved oxygen (hypoxia), affecting fish and invertebrates.</li><li>Shifts in species composition favor tolerant or opportunistic species.</li></ul><p><strong>Example:</strong> Gulf of Mexico dead zone forms from nutrient runoff, causing massive fish kills.</p><p><strong>Key Takeaways:</strong> Nutrient overload triggers cascading effects on oxygen availability, biodiversity, and ecosystem function.</p>"
+  },
+  {
+    "id": 6,
+    "question": "Compare the resilience of temperate forests versus tropical rainforests to deforestation.",
+    "hint": "<p><strong>Introduction:</strong> Ecosystem resilience refers to the ability to recover after disturbances such as deforestation.</p><p><strong>Factors:</strong></p><ul><li>Species diversity: High diversity in tropical rainforests supports functional redundancy but recovery is slow due to complex species interactions.</li><li>Soil fertility: Temperate forests have nutrient-rich soils that may facilitate faster regrowth.</li><li>Climate: Tropical forests rely on stable temperature and rainfall; disruption can severely limit regeneration.</li></ul><p><strong>Example:</strong> Temperate forests can regrow after logging due to pioneer species, whereas tropical forests may take decades or centuries to recover.</p><p><strong>Key Takeaways:</strong> Resilience depends on species composition, soil nutrients, and climate stability.</p>"
+  },
+  {
+    "id": 7,
+    "question": "Which trophic level experiences the greatest biomass in most terrestrial ecosystems and why?",
+    "hint": "<p><strong>Introduction:</strong> Biomass pyramids represent the mass of living material at each trophic level.</p><p><strong>Mechanisms:</strong></p><ul><li>Primary producers (plants) capture solar energy and accumulate the most biomass.</li><li>Herbivores consume plants, but only ~10% energy is transferred to them.</li><li>Secondary and tertiary consumers have progressively less biomass due to energy loss at each level.</li></ul><p><strong>Example:</strong> Grasslands: abundant grasses support smaller herbivore populations, which in turn support even fewer predators.</p><p><strong>Key Takeaways:</strong> Energy inefficiency at higher trophic levels explains why producers dominate biomass pyramids.</p>"
+  },
+  {
+    "id": 8,
+    "question": "Explain how nutrient cycles differ between terrestrial and aquatic ecosystems.",
+    "hint": "<p><strong>Introduction:</strong> Nutrient cycling ensures the availability of essential elements like nitrogen, phosphorus, and carbon.</p><p><strong>Mechanisms:</strong></p><ul><li>Terrestrial: Nutrients often stored in soil organic matter, plant biomass, and litter; cycling involves decomposition and root uptake.</li><li>Aquatic: Nutrients dissolved in water; sedimentation and stratification influence availability; primary productivity often limited by phosphorus.</li></ul><p><strong>Example:</strong> Nitrogen in forests cycles through soil and plants, while in lakes, nitrogen may be limited and influence algal blooms.</p><p><strong>Key Takeaways:</strong> Physical medium (soil vs. water) and mobility of nutrients create distinct cycling patterns in ecosystems.</p>"
+  },
+  {
+    "id": 9,
+    "question": "A species is removed from a food web. Predict short- and long-term ecosystem consequences.",
+    "hint": "<p><strong>Introduction:</strong> Species are interdependent; removal alters trophic interactions and energy flow.</p><p><strong>Short-term:</strong></p><ul><li>Immediate prey population increase or predator starvation.</li><li>Competition shifts among remaining species.</li></ul><p><strong>Long-term:</strong></p><ul><li>Community composition may shift, leading to new equilibrium.</li><li>Potential trophic cascades altering primary productivity and nutrient cycling.</li></ul><p><strong>Example:</strong> Sea otter removal → sea urchin overpopulation → kelp forest decline.</p><p><strong>Key Takeaways:</strong> Ecosystem stability relies on species interactions; removing a key species can cascade through multiple trophic levels.</p>"
+  },
+  {
+    "id": 10,
+    "question": "Why do deserts have low species richness but highly specialized adaptations?",
+    "hint": "<p><strong>Introduction:</strong> Deserts are harsh environments with extreme temperature fluctuations and limited water.</p><p><strong>Mechanisms:</strong></p><ul><li>Species richness is low due to abiotic stress and resource scarcity.</li><li>Survivors develop specialized adaptations: water storage, nocturnal habits, reflective surfaces.</li><li>Ecological niches are highly partitioned to reduce competition.</li></ul><p><strong>Example:</strong> Cacti store water; kangaroo rats minimize water loss through urine concentration.</p><p><strong>Key Takeaways:</strong> Abiotic limitations reduce diversity but drive extreme specialization and niche differentiation.</p>"
+  },
+  {
+    "id": 11,
+    "question": "How does succession affect biodiversity in abandoned agricultural fields?",
+    "hint": "<p><strong>Introduction:</strong> Ecological succession is the gradual replacement of species in an ecosystem.</p><p><strong>Mechanisms:</strong></p><ul><li>Primary succession (bare soil) → pioneer species colonize and improve soil.</li><li>Secondary succession (abandoned fields) → grasses → shrubs → trees, increasing structural complexity.</li><li>Species diversity rises initially, then may stabilize at a climax community.</li></ul><p><strong>Example:</strong> Old fields in the northeastern US see herbaceous plants replaced by shrubs and eventually oak-hickory forests.</p><p><strong>Key Takeaways:</strong> Succession increases habitat complexity and biodiversity over time, illustrating dynamic ecosystem processes.</p>"
+  },
+  {
+    "id": 12,
+    "question": "Explain the role of decomposers in nutrient cycling and energy flow.",
+    "hint": "<p><strong>Introduction:</strong> Decomposers recycle organic matter back into inorganic nutrients and facilitate energy transfer through ecosystems.</p><p><strong>Mechanisms:</strong></p><ul><li>Break down dead plants and animals, releasing nitrogen, phosphorus, and carbon.</li><li>Convert energy stored in detritus into forms usable by primary producers.</li><li>Influence soil fertility, structure, and microbial community dynamics.</li></ul><p><strong>Example:</strong> Fungi and bacteria decompose leaf litter in forests, enriching soil and supporting plant growth.</p><p><strong>Key Takeaways:</strong> Decomposers are critical for both energy recycling and nutrient availability; their loss disrupts ecosystem functioning.</p>"
+  },
+  {
+    "id": 13,
+    "question": "Which aquatic biome has the highest primary productivity and what factors contribute?",
+    "hint": "<p><strong>Introduction:</strong> Primary productivity in aquatic biomes depends on light, nutrient availability, and temperature.</p><p><strong>Mechanisms:</strong></p><ul><li>Coastal areas (estuaries, coral reefs) are nutrient-rich and well-lit, promoting high productivity.</li><li>Open oceans have high light but often nutrient-limited zones, lowering NPP.</li><li>Upwelling zones supply nutrients from deep waters, enhancing productivity.</li></ul><p><strong>Example:</strong> Estuaries support dense plant and algal growth due to nutrient inflow from rivers and tidal mixing.</p><p><strong>Key Takeaways:</strong> Nutrient availability, light penetration, and water movement determine aquatic productivity patterns.</p>"
+  },
+  {
+    "id": 14,
+    "question": "How does the carbon cycle link terrestrial and aquatic ecosystems?",
+    "hint": "<p><strong>Introduction:</strong> Carbon moves between atmosphere, land, and water through photosynthesis, respiration, and decomposition.</p><p><strong>Mechanisms:</strong></p><ul><li>Terrestrial plants fix CO₂; animals respire, returning CO₂ to the atmosphere.</li><li>Organic matter washes into aquatic systems, where decomposition releases CO₂ or methane.</li><li>Carbon storage occurs in soils, sediments, and biomass in both ecosystems.</li></ul><p><strong>Example:</strong> Mangrove forests sequester carbon and export detritus to estuaries, linking terrestrial and aquatic carbon pools.</p><p><strong>Key Takeaways:</strong> Carbon cycling integrates ecosystems, demonstrating the interconnectedness of biomes.</p>"
+  },
+  {
+    "id": 15,
+    "question": "Describe how invasive species disrupt ecosystem interdependence.",
+    "hint": "<p><strong>Introduction:</strong> Invasive species outcompete native species, altering trophic interactions and ecosystem structure.</p><p><strong>Mechanisms:</strong></p><ul><li>Competition for resources reduces native populations.</li><li>Predation or herbivory by invasives changes prey populations.</li><li>Disruption of mutualisms, pollination, or decomposition pathways.</li></ul><p><strong>Example:</strong> Zebra mussels in the Great Lakes filter plankton, starving native species and changing nutrient cycling.</p><p><strong>Key Takeaways:</strong> Invasives can destabilize ecosystems by breaking established interdependencies among species and nutrient cycles.</p>"
+  },
+  {
+    "id": 16,
+    "question": "How does habitat fragmentation influence trophic interactions?",
+    "hint": "<p><strong>Introduction:</strong> Fragmentation breaks large habitats into smaller patches, affecting species interactions and energy flow.</p><p><strong>Mechanisms:</strong></p><ul><li>Reduces predator ranges → prey overpopulation or extinction.</li><li>Limits dispersal → inbreeding and population decline.</li><li>Edge effects change microclimate and vegetation, impacting primary productivity.</li></ul><p><strong>Example:</strong> Forest fragmentation reduces jaguar ranges, affecting herbivore dynamics and forest regeneration.</p><p><strong>Key Takeaways:</strong> Connectivity and patch size are crucial for maintaining stable trophic interactions and ecosystem integrity.</p>"
+  },
+  {
+    "id": 17,
+    "question": "Compare energy efficiency in aquatic vs. terrestrial food webs.",
+    "hint": "<p><strong>Introduction:</strong> Energy transfer efficiency varies due to metabolic rates, food quality, and environmental factors.</p><p><strong>Mechanisms:</strong></p><ul><li>Aquatic ectotherms have lower metabolic energy losses → slightly higher efficiency.</li><li>Terrestrial endotherms lose more energy as heat.</li><li>Plant tissue composition (high lignin in terrestrial plants) reduces digestibility.</li></ul><p><strong>Example:</strong> Fish food chains may support more trophic levels per unit energy than terrestrial mammal chains.</p><p><strong>Key Takeaways:</strong> Metabolism, tissue quality, and temperature regimes affect energy efficiency across ecosystems.</p>"
+  },
+  {
+    "id": 18,
+    "question": "How do nutrient limitations shape primary productivity in marine ecosystems?",
+    "hint": "<p><strong>Introduction:</strong> Nutrient limitation (N, P, Fe) controls phytoplankton growth and energy flow.</p><p><strong>Mechanisms:</strong></p><ul><li>Low nitrogen in open oceans restricts primary productivity.</li><li>Iron limitation in high-nutrient, low-chlorophyll regions limits photosynthesis.</li><li>Upwelling and runoff increase nutrients, enhancing productivity.</li></ul><p><strong>Example:</strong> Coastal upwelling zones support fisheries due to high NPP from nutrient influx.</p><p><strong>Key Takeaways:</strong> Nutrient availability is a key bottleneck for energy capture and trophic structure in marine systems.</p>"
+  },
+  {
+    "id": 19,
+    "question": "Explain why some ecosystems have inverted biomass pyramids.",
+    "hint": "<p><strong>Introduction:</strong> Inverted biomass pyramids occur when producer biomass is lower than consumer biomass at a snapshot in time.</p><p><strong>Mechanisms:</strong></p><ul><li>Rapid turnover of primary producers (e.g., phytoplankton) supports large herbivore biomass.</li><li>Short-lived producers continually replace biomass, sustaining consumers.</li></ul><p><strong>Example:</strong> Oceanic plankton ecosystems have low standing biomass of phytoplankton but large zooplankton populations.</p><p><strong>Key Takeaways:</strong> High productivity with low biomass can still sustain energy flow, demonstrating dynamic ecosystem structure.</p>"
+  },
+  {
+    "id": 20,
+    "question": "How do keystone species influence ecosystem structure and stability?",
+    "hint": "<p><strong>Introduction:</strong> Keystone species have disproportionately large effects on ecosystem dynamics relative to their abundance.</p><p><strong>Mechanisms:</strong></p><ul><li>Control prey populations → regulate community composition.</li><li>Modify habitats → create niches for other species.</li><li>Influence nutrient cycling and energy flow.</li></ul><p><strong>Example:</strong> Sea otters maintain kelp forests by preying on sea urchins.</p><p><strong>Key Takeaways:</strong> Keystone species maintain biodiversity and ecosystem stability; their removal triggers cascading effects.</p>"
+  },
+  {
+    "id": 21,
+    "question": "Why are wetlands considered nutrient and productivity hotspots?",
+    "hint": "<p><strong>Introduction:</strong> Wetlands have high nutrient accumulation and primary productivity due to hydrology and organic matter retention.</p><p><strong>Mechanisms:</strong></p><ul><li>Shallow water allows light penetration for photosynthesis.</li><li>Periodic flooding deposits nutrients from terrestrial runoff.</li><li>Decomposition and sediment trapping recycle nutrients efficiently.</li></ul><p><strong>Example:</strong> Florida Everglades support diverse plant and animal communities due to high productivity.</p><p><strong>Key Takeaways:</strong> Wetlands integrate hydrological and nutrient cycles, creating biodiversity and energy-rich ecosystems.</p>"
+  },
+  {
+    "id": 22,
+    "question": "Explain the relationship between biodiversity and ecosystem resilience.",
+    "hint": "<p><strong>Introduction:</strong> Ecosystem resilience is the capacity to absorb disturbances and maintain functionality.</p><p><strong>Mechanisms:</strong></p><ul><li>High species diversity provides functional redundancy: multiple species perform similar ecological roles.</li><li>Diverse interactions stabilize trophic dynamics.</li><li>Genetic diversity allows adaptation to environmental change.</li></ul><p><strong>Example:</strong> Coral reefs with high species richness recover faster from bleaching events than depauperate reefs.</p><p><strong>Key Takeaways:</strong> Biodiversity enhances resilience by stabilizing energy flow, nutrient cycling, and species interactions.</p>"
+  },
+  {
+    "id": 23,
+    "question": "Which factors determine the carrying capacity of a terrestrial ecosystem for a herbivore population?",
+    "hint": "<p><strong>Introduction:</strong> Carrying capacity is the maximum population size an ecosystem can support sustainably.</p><p><strong>Factors:</strong></p><ul><li>Food availability: plant biomass quantity and quality.</li><li>Water and shelter resources.</li><li>Predation and competition pressure.</li><li>Abiotic conditions: climate, seasonality, and nutrient availability.</li></ul><p><strong>Example:</strong> Deer populations in temperate forests fluctuate with plant productivity and predator presence.</p><p><strong>Key Takeaways:</strong> Carrying capacity emerges from complex interactions between biotic and abiotic factors.</p>"
+  },
+  {
+    "id": 24,
+    "question": "Explain why phosphorus is a limiting nutrient in freshwater ecosystems.",
+    "hint": "<p><strong>Introduction:</strong> Phosphorus is often scarce in freshwater systems, constraining primary productivity.</p><p><strong>Mechanisms:</strong></p><ul><li>Low solubility in water limits availability to plants and algae.</li><li>Sedimentation traps phosphorus in sediments, making it less accessible.</li><li>Excess phosphorus leads to eutrophication but is naturally limiting in most lakes and streams.</li></ul><p><strong>Example:</strong> Lakes with low phosphorus levels have limited algal growth; human inputs (fertilizers) can trigger algal blooms.</p><p><strong>Key Takeaways:</strong> Phosphorus availability controls productivity and ecosystem dynamics in freshwater systems.</p>"
+  },
+  {
+    "id": 25,
+    "question": "How does the water cycle influence ecosystem productivity and energy flow?",
+    "hint": "<p><strong>Introduction:</strong> Water availability regulates photosynthesis, plant growth, and nutrient transport.</p><p><strong>Mechanisms:</strong></p><ul><li>Precipitation replenishes soil moisture, supporting primary productivity.</li><li>Evapotranspiration drives energy transfer between land and atmosphere.</li><li>Water movement transports nutrients, linking aquatic and terrestrial ecosystems.</li></ul><p><strong>Example:</strong> Seasonal rainfall pulses in savannas trigger bursts of plant growth and herbivore activity.</p><p><strong>Key Takeaways:</strong> Water is a key abiotic driver of productivity, linking energy flow and nutrient cycling across ecosystems.</p>"
+  },
+  {
+    "id": 26,
+    "question": "Explain how climate influences biome distribution and primary productivity.",
+    "hint": "<p><strong>Introduction:</strong> Climate—temperature and precipitation—is the primary determinant of biome types and ecosystem productivity.</p><p><strong>Mechanisms:</strong></p><ul><li>Temperature controls metabolic rates and growing season length.</li><li>Precipitation determines water availability for plants, influencing biomass accumulation.</li><li>Seasonality and extreme events shape species adaptations and survival.</li></ul><p><strong>Example:</strong> Tropical rainforests: warm and wet → high NPP; Deserts: hot and dry → low NPP.</p><p><strong>Key Takeaways:</strong> Climate dictates productivity, species composition, and biome boundaries.</p>"
+  },
+  {
+    "id": 27,
+    "question": "How do ecological pyramids illustrate energy flow inefficiency?",
+    "hint": "<p><strong>Introduction:</strong> Ecological pyramids visualize energy, biomass, or numbers across trophic levels.</p><p><strong>Mechanisms:</strong></p><ul><li>Energy pyramids show progressive energy loss (~90% at each level) as heat and respiration.</li><li>Biomass pyramids often mirror energy pyramids, except in fast-turnover systems.</li><li>Number pyramids show population differences but can be inverted in some ecosystems.</li></ul><p><strong>Example:</strong> Terrestrial grasslands: large producer biomass supports fewer herbivores and even fewer predators.</p><p><strong>Key Takeaways:</strong> Pyramids demonstrate how energy inefficiency constrains higher trophic levels and ecosystem structure.</p>"
+  },
+  {
+    "id": 28,
+    "question": "Compare freshwater and marine ecosystems in terms of nutrient cycling.",
+    "hint": "<p><strong>Introduction:</strong> Nutrient dynamics differ due to medium, mixing, and biotic interactions.</p><p><strong>Mechanisms:</strong></p><ul><li>Freshwater: Nutrients largely from terrestrial runoff; often phosphorus-limited.</li><li>Marine: Nitrogen and iron often limiting; deep-water upwelling supplies nutrients.</li><li>Residence time: Longer in oceans, slower cycling than dynamic freshwater systems.</li></ul><p><strong>Example:</strong> Lakes: eutrophication occurs with nutrient influx; Oceans: productivity hotspots in upwelling zones.</p><p><strong>Key Takeaways:</strong> Medium, source, and nutrient mobility govern cycling differences.</p>"
+  },
+  {
+    "id": 29,
+    "question": "How does anthropogenic nutrient input affect the nitrogen cycle?",
+    "hint": "<p><strong>Introduction:</strong> Human activities, especially fertilizer use and fossil fuel combustion, alter natural nitrogen cycles.</p><p><strong>Mechanisms:</strong></p><ul><li>Excess N leads to eutrophication in freshwater and coastal systems.</li><li>Atmospheric N deposition increases soil nitrogen, affecting plant competition.</li><li>N₂O emissions from agriculture contribute to greenhouse gas accumulation.</li></ul><p><strong>Example:</strong> Midwestern US agriculture → nitrate runoff → Gulf of Mexico dead zone.</p><p><strong>Key Takeaways:</strong> Anthropogenic nitrogen input disrupts energy flow, nutrient cycling, and ecosystem health.</p>"
+  },
+  {
+    "id": 30,
+    "question": "Explain the significance of ecological niches in species coexistence.",
+    "hint": "<p><strong>Introduction:</strong> Niches define how species use resources, interact, and survive in ecosystems.</p><p><strong>Mechanisms:</strong></p><ul><li>Resource partitioning reduces competition, allowing multiple species to coexist.</li><li>Specialization in habitat, food, or temporal activity enhances survival.</li><li>Overlapping niches may lead to competitive exclusion or adaptive divergence.</li></ul><p><strong>Example:</strong> Warbler species feeding at different canopy heights coexist in the same forest.</p><p><strong>Key Takeaways:</strong> Niches structure communities, reduce competition, and maintain biodiversity.</p>"
+  },
+  {
+    "id": 31,
+    "question": "Describe the role of mycorrhizal fungi in terrestrial ecosystems.",
+    "hint": "<p><strong>Introduction:</strong> Mycorrhizal fungi form symbiotic associations with plant roots, enhancing nutrient acquisition.</p><p><strong>Mechanisms:</strong></p><ul><li>Fungi increase root surface area → improved water and phosphorus uptake.</li><li>Exchange of carbohydrates from plants for nutrients sustains fungal growth.</li><li>Enhances soil aggregation, structure, and microbial interactions.</li></ul><p><strong>Example:</strong> Forest trees rely on mycorrhizae to thrive in nutrient-poor soils.</p><p><strong>Key Takeaways:</strong> Symbiosis with fungi supports plant productivity and nutrient cycling, stabilizing ecosystems.</p>"
+  },
+  {
+    "id": 32,
+    "question": "How does detrital food web contribute to ecosystem stability?",
+    "hint": "<p><strong>Introduction:</strong> Detrital webs recycle energy and nutrients through decomposition rather than direct consumption.</p><p><strong>Mechanisms:</strong></p><ul><li>Dead organic matter supports decomposers → nutrients returned to soil and water.</li><li>Energy from detritus flows to detritivores and higher consumers.</li><li>Buffers ecosystems against food web perturbations by maintaining basal energy flow.</li></ul><p><strong>Example:</strong> Leaf litter in streams supports bacteria, fungi, and detritivorous insects, sustaining fish populations.</p><p><strong>Key Takeaways:</strong> Detrital webs maintain ecosystem stability and productivity independent of live primary producers.</p>"
+  },
+  {
+    "id": 33,
+    "question": "Explain how trophic cascades manifest in aquatic ecosystems.",
+    "hint": "<p><strong>Introduction:</strong> Trophic cascades occur when predators indirectly influence lower trophic levels.</p><p><strong>Mechanisms:</strong></p><ul><li>Predator loss → herbivore or zooplankton overpopulation → primary producer reduction.</li><li>Altered energy flow and nutrient cycling.</li><li>Feedback loops may stabilize or destabilize ecosystems.</li></ul><p><strong>Example:</strong> Overfishing of large fish → zooplankton decline → phytoplankton blooms.</p><p><strong>Key Takeaways:</strong> Predators regulate ecosystem structure; cascades link multiple trophic levels.</p>"
+  },
+  {
+    "id": 34,
+    "question": "Why do oligotrophic lakes have low productivity despite clear water?",
+    "hint": "<p><strong>Introduction:</strong> Oligotrophic lakes are nutrient-poor with low primary productivity.</p><p><strong>Mechanisms:</strong></p><ul><li>Low nitrogen and phosphorus limit algal growth.</li><li>High oxygen and light penetration but insufficient nutrients.</li><li>Energy transfer supports only small consumer populations.</li></ul><p><strong>Example:</strong> Lake Superior: clear waters, low algal biomass, limited fish productivity.</p><p><strong>Key Takeaways:</strong> Productivity is constrained by nutrient availability, not light or oxygen.</p>"
+  },
+  {
+    "id": 35,
+    "question": "Explain the importance of keystone predators in maintaining species diversity.",
+    "hint": "<p><strong>Introduction:</strong> Keystone predators regulate populations of competitive dominant species.</p><p><strong>Mechanisms:</strong></p><ul><li>Control herbivore or prey abundance → prevent monopolization of resources.</li><li>Maintain habitat heterogeneity and niches for multiple species.</li><li>Enhance ecosystem resilience to disturbances.</li></ul><p><strong>Example:</strong> Pisaster sea stars in intertidal zones prevent mussel dominance, preserving community diversity.</p><p><strong>Key Takeaways:</strong> Keystone predators are critical for species coexistence and ecological balance.</p>"
+  },
+  {
+    "id": 36,
+    "question": "How do ecosystem engineers modify habitat and resource availability?",
+    "hint": "<p><strong>Introduction:</strong> Ecosystem engineers physically alter habitats, creating conditions for other species.</p><p><strong>Mechanisms:</strong></p><ul><li>Construction (beaver dams) modifies hydrology, creating wetlands.</li><li>Soil turnover (earthworms) improves aeration and nutrient cycling.</li><li>Vegetation modification influences light, moisture, and shelter availability.</li></ul><p><strong>Example:</strong> Beavers expand biodiversity by creating ponds and wetlands supporting amphibians, fish, and plants.</p><p><strong>Key Takeaways:</strong> Physical habitat modification has cascading effects on ecosystem structure and function.</p>"
+  },
+  {
+    "id": 37,
+    "question": "Explain the role of decomposition rates in ecosystem nutrient availability.",
+    "hint": "<p><strong>Introduction:</strong> Decomposition determines the speed at which nutrients return to ecosystems.</p><p><strong>Mechanisms:</strong></p><ul><li>Temperature, moisture, and litter quality influence microbial activity.</li><li>Rapid decomposition → faster nutrient turnover → higher primary productivity.</li><li>Slow decomposition in cold or dry environments limits nutrient cycling.</li></ul><p><strong>Example:</strong> Tropical forests: rapid decomposition → high soil fertility; Tundra: slow decomposition → nutrient-limited soils.</p><p><strong>Key Takeaways:</strong> Decomposition rates shape nutrient availability, productivity, and ecosystem dynamics.</p>"
+  },
+  {
+    "id": 38,
+    "question": "How do carbon sinks mitigate climate change?",
+    "hint": "<p><strong>Introduction:</strong> Carbon sinks absorb atmospheric CO₂, reducing greenhouse gas accumulation.</p><p><strong>Mechanisms:</strong></p><ul><li>Forests store carbon in biomass; soils store organic carbon.</li><li>Oceans absorb CO₂ through physical and biological processes.</li><li>Human preservation of sinks offsets fossil fuel emissions.</li></ul><p><strong>Example:</strong> Tropical rainforests and peatlands sequester significant carbon annually.</p><p><strong>Key Takeaways:</strong> Protecting carbon sinks is essential for climate mitigation and ecosystem function.</p>"
+  },
+  {
+    "id": 39,
+    "question": "Why are estuaries highly productive despite shallow depths?",
+    "hint": "<p><strong>Introduction:</strong> Estuaries are nutrient-rich transition zones between rivers and oceans.</p><p><strong>Mechanisms:</strong></p><ul><li>Tidal mixing distributes nutrients and oxygen.</li><li>Shallow waters allow sunlight penetration for photosynthesis.</li><li>High organic matter inputs from land boost productivity.</li></ul><p><strong>Example:</strong> Chesapeake Bay supports dense fisheries due to nutrient influx and shallow, light-permeable waters.</p><p><strong>Key Takeaways:</strong> Nutrient availability, sunlight, and mixing drive high estuarine productivity.</p>"
+  },
+  {
+    "id": 40,
+    "question": "Explain how climate change might alter biome distribution and ecosystem energy flow.",
+    "hint": "<p><strong>Introduction:</strong> Climate change shifts temperature, precipitation, and seasonality, impacting ecosystems.</p><p><strong>Mechanisms:</strong></p><ul><li>Species ranges shift poleward or upslope in response to warming.</li><li>Altered growing seasons affect NPP and energy availability for consumers.</li><li>Disturbance frequency (fires, storms) changes nutrient cycling and habitat structure.</li></ul><p><strong>Example:</strong> Boreal forests moving northward, grasslands converting to deserts under decreased rainfall.</p><p><strong>Key Takeaways:</strong> Energy flow, trophic dynamics, and species distributions are sensitive to climate-induced changes.</p>"
+  },
+  {
+    "id": 41,
+    "question": "Compare net primary productivity between open ocean and coastal zones.",
+    "hint": "<p><strong>Introduction:</strong> Productivity depends on light, nutrient availability, and mixing.</p><p><strong>Mechanisms:</strong></p><ul><li>Open ocean: high light but nutrient-limited → low NPP.</li><li>Coastal zones: nutrient influx from rivers and upwelling → high NPP.</li><li>Phytoplankton blooms dominate energy capture in both systems but differ in scale.</li></ul><p><strong>Example:</strong> Continental shelves support fisheries due to high productivity; open oceans are less productive.</p><p><strong>Key Takeaways:</strong> Nutrient availability and mixing drive spatial variation in ocean productivity.</p>"
+  },
+  {
+    "id": 42,
+    "question": "How do seasonal variations affect energy flow in temperate ecosystems?",
+    "hint": "<p><strong>Introduction:</strong> Seasonal changes regulate plant growth, herbivore activity, and energy availability.</p><p><strong>Mechanisms:</strong></p><ul><li>Winter dormancy reduces primary productivity.</li><li>Spring leaf-out → surge in herbivore feeding and energy transfer.</li><li>Autumn senescence → nutrient return via litterfall.</li></ul><p><strong>Example:</strong> Deciduous forests: peak productivity in summer supports herbivore reproduction; winter energy flow is minimal.</p><p><strong>Key Takeaways:</strong> Energy flow fluctuates seasonally, affecting trophic interactions and ecosystem dynamics.</p>"
+  },
+  {
+    "id": 43,
+    "question": "Explain the ecological importance of riparian zones.",
+    "hint": "<p><strong>Introduction:</strong> Riparian zones are vegetated areas along water bodies, critical for ecosystem function.</p><p><strong>Mechanisms:</strong></p><ul><li>Stabilize banks, reduce erosion, and filter nutrients.</li><li>Provide habitat and corridors for terrestrial and aquatic species.</li><li>Enhance nutrient cycling and primary productivity.</li></ul><p><strong>Example:</strong> Streamside vegetation supports fish spawning, amphibians, and birds.</p><p><strong>Key Takeaways:</strong> Riparian zones integrate terrestrial-aquatic interactions and maintain ecosystem health.</p>"
+  },
+  {
+    "id": 44,
+    "question": "How does energy transfer efficiency influence predator-prey population dynamics?",
+    "hint": "<p><strong>Introduction:</strong> Inefficient energy transfer limits predator abundance and population oscillations.</p><p><strong>Mechanisms:</strong></p><ul><li>Only ~10% energy passed per trophic level constrains predator biomass.</li><li>Prey abundance regulates predator population size.</li><li>Delayed density-dependent feedbacks create population cycles.</li></ul><p><strong>Example:</strong> Lynx-hare cycles illustrate energy-limited predator-prey dynamics in boreal forests.</p><p><strong>Key Takeaways:</strong> Energy flow efficiency directly shapes population sizes and interactions.</p>"
+  },
+  {
+    "id": 45,
+    "question": "Describe the role of keystone mutualisms in ecosystems.",
+    "hint": "<p><strong>Introduction:</strong> Keystone mutualisms are critical interactions that disproportionately affect ecosystem function.</p><p><strong>Mechanisms:</strong></p><ul><li>Pollination by key species ensures plant reproduction and food web stability.</li><li>Seed dispersal maintains plant diversity and community structure.</li><li>Loss of mutualists can trigger cascading declines.</li></ul><p><strong>Example:</strong> Fig trees and fig wasps support diverse rainforest communities.</p><p><strong>Key Takeaways:</strong> Mutualisms maintain biodiversity, trophic interactions, and ecosystem stability.</p>"
+  },
+  {
+    "id": 46,
+    "question": "Explain how primary productivity limits higher trophic levels in energy pyramids.",
+    "hint": "<p><strong>Introduction:</strong> Primary productivity sets the energy foundation for all consumers.</p><p><strong>Mechanisms:</strong></p><ul><li>Limited NPP constrains herbivore biomass.</li><li>Secondary and tertiary consumer populations are smaller due to cumulative energy loss.</li><li>Seasonal or nutrient limitations propagate through the food web.</li></ul><p><strong>Example:</strong> Desert ecosystems: low plant productivity → sparse herbivore and predator populations.</p><p><strong>Key Takeaways:</strong> Energy captured by producers ultimately controls ecosystem structure and consumer abundance.</p>"
+  },
+  {
+    "id": 47,
+    "question": "How do biogeochemical cycles interconnect to support ecosystem functioning?",
+    "hint": "<p><strong>Introduction:</strong> Carbon, nitrogen, phosphorus, and water cycles are interdependent, sustaining life and energy flow.</p><p><strong>Mechanisms:</strong></p><ul><li>Carbon provides energy storage and backbone of organic molecules.</li><li>Nitrogen is critical for proteins and nucleic acids.</li><li>Phosphorus supports ATP and nucleic acids; water mediates chemical reactions and nutrient transport.</li></ul><p><strong>Example:</strong> Forest growth depends on water uptake, nitrogen fixation, and carbon assimilation; cycling ensures continuous productivity.</p><p><strong>Key Takeaways:</strong> Interconnected cycles maintain energy flow, nutrient availability, and ecosystem resilience.</p>"
+  },
+  {
+    "id": 48,
+    "question": "Explain the role of keystone herbivores in shaping ecosystems.",
+    "hint": "<p><strong>Introduction:</strong> Keystone herbivores modulate vegetation, influencing species composition and habitat structure.</p><p><strong>Mechanisms:</strong></p><ul><li>Selective feeding maintains plant diversity.</li><li>Prevents dominance of competitive species, allowing coexistence.</li><li>Modifies energy flow and nutrient cycling.</li></ul><p><strong>Example:</strong> African elephants maintain savanna-grassland balance by controlling tree density.</p><p><strong>Key Takeaways:</strong> Keystone herbivores have outsized impacts on community structure and ecosystem processes.</p>"
+  },
+  {
+    "id": 49,
+    "question": "How does ecological succession influence nutrient cycling and energy flow over time?",
+    "hint": "<p><strong>Introduction:</strong> Succession drives long-term changes in species composition, productivity, and nutrient dynamics.</p><p><strong>Mechanisms:</strong></p><ul><li>Pioneer species fix nutrients and stabilize soils.</li><li>Intermediate species increase biomass, organic matter, and energy capture.</li><li>Climax communities stabilize nutrient retention and energy flow.</li></ul><p><strong>Example:</strong> Abandoned agricultural fields → grasslands → shrublands → forests: NPP and nutrient cycling increase over time.</p><p><strong>Key Takeaways:</strong> Succession shapes ecosystem structure, energy transfer, and nutrient availability progressively.</p>"
+  },
+  {
+    "id": 50,
+    "question": "Explain why desert ecosystems have low primary productivity yet support unique biodiversity.",
+    "hint": "<p><strong>Introduction:</strong> Desert productivity is limited by water scarcity but species evolve to survive harsh conditions.</p><p><strong>Mechanisms:</strong></p><ul><li>Low precipitation limits photosynthesis and NPP.</li><li>Organisms exhibit adaptations: water storage, nocturnal behavior, deep roots.</li><li>Energy flows through specialized food webs adapted to scarce resources.</li></ul><p><strong>Example:</strong> Sonoran Desert: cacti, succulents, reptiles, and nocturnal mammals thrive despite low productivity.</p><p><strong>Key Takeaways:</strong> Adaptations enable biodiversity in energy-limited ecosystems; low NPP does not preclude ecological richness.</p>"
+  }
+]
+;
+const sidebar = document.getElementById('sidebar');
+const hintArea = document.getElementById('hint-area');
+
+let selectedCardId = null;
+
+// Generate sidebar buttons and hint cards
+tutorHintsJSON.forEach((q)=>{
+  // Sidebar button
+  const btn = document.createElement('button');
+  const span = document.createElement('span');
+  span.textContent = q.id;
+  btn.appendChild(span);
+  btn.title = `Question ${q.id}`;
+  btn.addEventListener('click',()=>{
+    // Collapse all cards and remove selection
+    document.querySelectorAll('.hint-card').forEach(card=>{
+      card.classList.add('collapsed');
+      card.classList.remove('expanded','selected');
+    });
+    document.querySelectorAll('#sidebar button').forEach(b=>b.classList.remove('active'));
+
+    // Highlight clicked button
+    btn.classList.add('active');
+
+    // Expand selected card
+    const selectedCard = document.getElementById(`hint${q.id}`);
+    selectedCard.classList.remove('collapsed');
+    selectedCard.classList.add('expanded','selected');
+    selectedCard.scrollIntoView({behavior:'smooth', block:'start'});
+    selectedCardId = q.id;
+  });
+  sidebar.appendChild(btn);
+
+  // Hint card
+  const card = document.createElement('div');
+  card.classList.add('hint-card','collapsed');
+  card.id = `hint${q.id}`;
+  card.innerHTML=`<strong>Q${q.id}: ${q.question}</strong>${q.hint}`;
+  hintArea.appendChild(card);
+
+  // Toggle expand/collapse on click
+  card.addEventListener('click', ()=>{
+    const isExpanded = card.classList.contains('expanded');
+    document.querySelectorAll('.hint-card').forEach(c=>{
+      c.classList.remove('expanded','selected');
+      c.classList.add('collapsed');
+    });
+    if(!isExpanded){
+      card.classList.remove('collapsed');
+      card.classList.add('expanded','selected');
+      selectedCardId = q.id;
+      document.querySelectorAll('#sidebar button').forEach(b=>{
+        b.classList.toggle('active', parseInt(b.textContent)===q.id);
+      });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
